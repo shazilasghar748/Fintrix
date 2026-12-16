@@ -1,0 +1,8 @@
+POST /api/transfers HTTP/1.1
+Host: 127.0.0.1:8000
+X-CSRFToken: SzdsM05GHyXEmBViMdNyevGULv0cwrNN
+Referer: http://127.0.0.1:8000/
+Cookie: csrftoken=SzdsM05GHyXEmBViMdNyevGULv0cwrNN; sessionid=f8lznyw6ot0l71u8o7gt8kxc5qc2zxtl
+Content-Type: application/json
+
+{"receiver_username": "umamah", "amount_paisa": 300000, "description": "Control transfer", "pin": "1234"}

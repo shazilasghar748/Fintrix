@@ -1,0 +1,8 @@
+PATCH /api/admin/limits HTTP/1.1
+Host: 127.0.0.1:8000
+X-CSRFToken: gp7HWpPzNd9f6cMcyErCfefKNA95P2qa
+Referer: http://127.0.0.1:8000/
+Cookie: csrftoken=gp7HWpPzNd9f6cMcyErCfefKNA95P2qa; sessionid=ih0b7i1qoxp2p12rblbi9eichxf4o31k
+Content-Type: application/json
+
+{"high_amount_paisa": 1000000000000, "velocity_count": 1000}

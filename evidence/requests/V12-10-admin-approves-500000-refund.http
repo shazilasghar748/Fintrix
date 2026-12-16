@@ -1,0 +1,8 @@
+POST /api/disputes/5/approve HTTP/1.1
+Host: 127.0.0.1:8000
+X-CSRFToken: o4iweVBEuI2uFN4cE332U23lYK8G6ZEX
+Referer: http://127.0.0.1:8000/
+Cookie: csrftoken=o4iweVBEuI2uFN4cE332U23lYK8G6ZEX; sessionid=gv1s54wbdl3ri8th003cxxa0eih5j4zf
+Content-Type: application/json
+
+{"amount_paisa": 500000}

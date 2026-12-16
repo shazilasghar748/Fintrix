@@ -1,0 +1,3 @@
+GET /api/beneficiaries HTTP/1.1
+Host: 127.0.0.1:8000
+Cookie: csrftoken=Ifl9gc7r6gTLCvU2oSh1TyziRXomxPq0; sessionid=cdck378wm3498q12kx13ane9cen6iwuv
