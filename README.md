@@ -1,4 +1,4 @@
-# NexPay
+# FINTRIX
 
 Cybersecurity-Focused Digital Wallet and Financial Transaction Security Platform
 
@@ -10,15 +10,25 @@ Cybersecurity-Focused Digital Wallet and Financial Transaction Security Platform
 - Shazil Asghar (231324)
 
 ## Overview
-NexPay is a simulated digital-wallet platform (Easypaisa/JazzCash style) built twice: a Vulnerable Version with documented, deliberately planted flaws, and a Hardened Version that defeats the same attacks. All data is synthetic. No real money, banks or personal data are used.
+FINTRIX is a simulated digital-wallet platform (Easypaisa/JazzCash style) built to study web application security through a build, exploit, harden and defend cycle. It comes in two versions:
+
+- **Vulnerable Version:** customer, investigator and admin features with documented, deliberately planted flaws and two attack chains
+- **Hardened Version:** the same platform with 19 flaws (V1 to V19) and both chains fixed, plus proof-of-concept scripts that re-run the attacks
+
+All data is synthetic. No real money, banks or personal data are used.
 
 ## Branches
-- `main`: README, documentation, report drafts, shared tooling
-- `vulnerable`: the Vulnerable Version (flaws marked `# VULN-Vn`)
-- `hardened`: the Hardened Version (fixes marked `# FIX-Vn`)
+- `main`: README and project reports
+- `vulnerable`: the Vulnerable Version (Phase 2 build)
+- `hardened`: the Hardened Version (Phase 3)
+
+## Reports
+- [Phase 1](docs/reports/FINTRIX_Phase1_Report.pdf) ([skeleton source code](archive/FINTRIX_Phase1_Skeleton.zip))
+- [Phase 2](docs/reports/FINTRIX_Phase2_Report.pdf)
+- [Phase 3](docs/reports/FINTRIX_Phase3_Report.pdf)
 
 ## Stack
-Python, Django 5.x, Django REST Framework, PostgreSQL, Docker Compose
+Python, Django 5.x, Django REST Framework; SQLite by default, PostgreSQL supported
 
 ## Ethics
-Everything runs only on our own local containers with synthetic data. Vulnerable code must never be deployed on a public network.
+Everything runs only on our own local machines with synthetic data. Vulnerable code must never be deployed on a public network.
