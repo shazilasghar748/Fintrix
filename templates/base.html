@@ -1,0 +1,126 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a2d">
+  <title>{% block title %}FINTRIX - Digital Banking{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+<body class="{% block body_class %}{% endblock %}">
+
+{% with page=request.resolver_match.url_name %}
+{% if request.user.is_authenticated %}
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="{% url 'dashboard' %}">
+      <span class="brand-mark">F</span><span>FINTRIX</span>
+    </a>
+
+    {% if request.user.role == 'INVESTIGATOR' or request.user.is_superuser and request.user.role != 'ADMIN' %}
+    <div class="sidebar-label">INVESTIGATIONS</div>
+    <nav class="side-nav">
+      <a class="nav-item {% if page == 'investigator-dashboard' %}active{% endif %}" href="{% url 'investigator-dashboard' %}"><span class="nav-icon">▦</span> Overview</a>
+      <a class="nav-item {% if page == 'investigator-alerts' %}active{% endif %}" href="{% url 'investigator-alerts' %}"><span class="nav-icon">⚑</span> Risk alerts</a>
+      <a class="nav-item {% if page == 'investigator-customers' %}active{% endif %}" href="{% url 'investigator-customers' %}"><span class="nav-icon">◉</span> Customers</a>
+      <a class="nav-item {% if page == 'investigator-disputes' %}active{% endif %}" href="{% url 'investigator-disputes' %}"><span class="nav-icon">⇄</span> Disputes</a>
+      <a class="nav-item {% if page == 'investigator-documents' %}active{% endif %}" href="{% url 'investigator-documents' %}"><span class="nav-icon">▤</span> Documents</a>
+      <a class="nav-item {% if page == 'investigator-reports' %}active{% endif %}" href="{% url 'investigator-reports' %}"><span class="nav-icon">✎</span> Reports</a>
+    </nav>
+
+    {% elif request.user.role == 'ADMIN' or request.user.is_superuser %}
+    <div class="sidebar-label">ADMINISTRATION</div>
+    <nav class="side-nav">
+      <a class="nav-item {% if page == 'admin-dashboard' %}active{% endif %}" href="{% url 'admin-dashboard' %}"><span class="nav-icon">▦</span> Overview</a>
+      <a class="nav-item {% if page == 'admin-users' %}active{% endif %}" href="{% url 'admin-users' %}"><span class="nav-icon">◉</span> Users</a>
+      <a class="nav-item {% if page == 'admin-wallets' %}active{% endif %}" href="{% url 'admin-wallets' %}"><span class="nav-icon">▣</span> Wallets</a>
+      <a class="nav-item {% if page == 'admin-disputes' or page == 'approve-page' %}active{% endif %}" href="{% url 'admin-disputes' %}"><span class="nav-icon">⇄</span> Refunds</a>
+      <a class="nav-item {% if page == 'admin-alerts' %}active{% endif %}" href="{% url 'admin-alerts' %}"><span class="nav-icon">⚑</span> Risk alerts</a>
+      <a class="nav-item {% if page == 'admin-limits' %}active{% endif %}" href="{% url 'admin-limits' %}"><span class="nav-icon">⚙</span> Risk limits</a>
+      <a class="nav-item {% if page == 'admin-reports' %}active{% endif %}" href="{% url 'admin-reports' %}"><span class="nav-icon">✎</span> Investigator reports</a>
+      <a class="nav-item {% if page == 'admin-audit' %}active{% endif %}" href="{% url 'admin-audit' %}"><span class="nav-icon">≡</span> Audit log</a>
+    </nav>
+
+    {% else %}
+    <div class="sidebar-label">MY BANKING</div>
+    <nav class="side-nav">
+      <a class="nav-item {% if page == 'dashboard' %}active{% endif %}" href="{% url 'dashboard' %}"><span class="nav-icon">▦</span> Overview</a>
+      <a class="nav-item {% if page == 'transfers' %}active{% endif %}" href="{% url 'transfers' %}"><span class="nav-icon">➜</span> Send money</a>
+      <a class="nav-item {% if page == 'beneficiaries' %}active{% endif %}" href="{% url 'beneficiaries' %}"><span class="nav-icon">☆</span> Beneficiaries</a>
+      <a class="nav-item {% if page == 'statements' %}active{% endif %}" href="{% url 'statements' %}"><span class="nav-icon">≣</span> Statements</a>
+      <a class="nav-item {% if page == 'disputes' %}active{% endif %}" href="{% url 'disputes' %}"><span class="nav-icon">⇄</span> Disputes</a>
+      <a class="nav-item {% if page == 'documents' %}active{% endif %}" href="{% url 'documents' %}"><span class="nav-icon">▤</span> Documents</a>
+    </nav>
+    <div class="sidebar-label" style="margin-top:22px">ACCOUNT</div>
+    <nav class="side-nav">
+      <a class="nav-item {% if page == 'profile' %}active{% endif %}" href="{% url 'profile' %}"><span class="nav-icon">◉</span> Profile</a>
+    </nav>
+    {% endif %}
+
+    <div class="sidebar-bottom">
+      <div class="secure-note">
+        <span class="secure-dot"></span>
+        <div><strong>Account security</strong><small>Signed in</small></div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main-column">
+    <header class="topbar">
+      <div class="mobile-brand">FINTRIX</div>
+      <div class="topbar-right">
+        <div class="user-chip">
+          <span class="avatar">{{ request.user.display_name|default:request.user.username|slice:":1"|upper }}</span>
+          <span class="user-chip-name">{{ request.user.display_name|default:request.user.username }}</span>
+          <span class="role-tag">{{ request.user.get_role_display }}</span>
+        </div>
+        <form method="post" action="{% url 'logout' %}">
+          {% csrf_token %}
+          <button class="logout-button" type="submit">Sign out</button>
+        </form>
+      </div>
+    </header>
+    <main class="page-content">
+
+{% else %}
+<header class="public-header">
+  <a class="brand" href="/">
+    <span class="brand-mark">F</span><span>FINTRIX</span>
+  </a>
+  <div class="public-actions">
+    <a href="{% url 'login' %}">Sign in</a>
+    <a class="button button-primary" href="{% url 'register' %}">Open an account</a>
+  </div>
+</header>
+<main class="public-main">
+{% endif %}
+
+{% if messages %}
+  {% for message in messages %}
+    <div class="flash-message">{{ message }}</div>
+  {% endfor %}
+{% endif %}
+
+{% block content %}{% endblock %}
+
+{% if request.user.is_authenticated %}
+    </main>
+    <footer class="app-footer">
+      <span>FINTRIX Digital Banking</span>
+      <span>Demonstration environment with synthetic data</span>
+    </footer>
+  </div>
+</div>
+{% else %}
+</main>
+<footer class="public-footer">
+  FINTRIX Digital Banking. A demonstration environment with synthetic data.
+</footer>
+{% endif %}
+{% endwith %}
+
+<script src="{% static 'js/fintrix.js' %}?v=4"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

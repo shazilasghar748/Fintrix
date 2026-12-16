@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% load fintrix_format %}
+{% block title %}Statements - FINTRIX{% endblock %}
+{% block content %}
+<div class="welcome-row">
+  <div>
+    <div class="eyebrow">STATEMENTS</div>
+    <h1>Statements</h1>
+    <p>Your transfers in and out, with the reference for each. Choose a date range, then download it as a spreadsheet file.</p>
+  </div>
+</div>
+
+<section class="content-panel">
+  <div class="section-heading"><div><div class="eyebrow">FILTER</div><h2>Date range</h2></div></div>
+  <form method="get" action="{% url 'statements' %}" class="inline-filter">
+    <label for="s-from">From</label>
+    <input id="s-from" class="field" type="date" name="from" value="{{ date_from }}">
+    <label for="s-to">To</label>
+    <input id="s-to" class="field" type="date" name="to" value="{{ date_to }}">
+    <button class="button button-primary" type="submit">Show</button>
+    <a class="button" href="{% url 'statements-export' %}?from={{ date_from|urlencode }}&amp;to={{ date_to|urlencode }}">Download CSV</a>
+  </form>
+</section>
+
+<section class="content-panel" style="margin-top:18px">
+  <div class="section-heading">
+    <div><div class="eyebrow">ACTIVITY</div><h2>Transactions</h2></div>
+    <span class="subtle-count">{{ rows|length }} shown</span>
+  </div>
+  <div class="table-wrap">
+    <table class="fin-table">
+      <thead><tr><th>DATE</th><th>DESCRIPTION</th><th>COUNTERPARTY</th><th>REFERENCE</th><th>AMOUNT</th><th>STATUS</th></tr></thead>
+      <tbody>
+      {% for tx in rows %}
+        <tr>
+          <td class="date-cell">{{ tx.created_at|date:"d M Y, H:i" }}</td>
+          <td class="detail-cell">{{ tx.description|default:"-" }}</td>
+          <td>{% if tx.sender_wallet.owner_id == request.user.id %}To {{ tx.receiver_wallet.owner.display_name|default:tx.receiver_wallet.owner.username }}{% else %}From {{ tx.sender_wallet.owner.display_name|default:tx.sender_wallet.owner.username }}{% endif %}</td>
+          <td class="reference-cell">{{ tx.reference }}</td>
+          <td class="amount-cell">{% if tx.sender_wallet.owner_id == request.user.id %}- {% else %}+ {% endif %}{{ tx.amount_paisa|money_paisa:"PKR" }}</td>
+          <td><span class="status-pill status-{{ tx.status|lower }}">{{ tx.get_status_display }}</span></td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="6" class="empty-state">No transactions in this period.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

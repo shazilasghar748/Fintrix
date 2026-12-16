@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Investigator reports - FINTRIX{% endblock %}
+{% block content %}
+<div class="welcome-row">
+  <div>
+    <div class="eyebrow">ADMINISTRATION</div>
+    <h1>Investigator reports</h1>
+    <p>Reports sent by investigators, with the figures recorded at the time each was sent.</p>
+  </div>
+</div>
+
+<section class="content-panel">
+  <div class="section-heading">
+    <div><div class="eyebrow">RECEIVED</div><h2>Reports</h2></div>
+    <span class="subtle-count">{{ reports|length }} received</span>
+  </div>
+  <div class="table-wrap">
+    <table class="fin-table">
+      <thead><tr><th>SENT</th><th>FROM</th><th>TITLE</th><th>OPEN ALERTS</th><th>HIGH ALERTS</th><th>OPEN DISPUTES</th><th>PENDING DOCS</th><th>FLAGGED</th><th>SUMMARY</th><th>RISK REPORT</th></tr></thead>
+      <tbody>
+      {% for r in reports %}
+        <tr>
+          <td class="date-cell">{{ r.created_at|date:"d M Y, H:i" }}</td>
+          <td>{{ r.author.username }}</td>
+          <td><strong>{{ r.title }}</strong></td>
+          <td>{{ r.open_alerts }}</td>
+          <td>{{ r.high_alerts }}</td>
+          <td>{{ r.open_disputes }}</td>
+          <td>{{ r.pending_documents }}</td>
+          <td>{{ r.flagged_transfers }}</td>
+          <td class="detail-cell">{{ r.notes|default:"No summary." }}</td>
+          <td><a href="{% url 'report-download' r.id %}">Report</a> &middot; <a href="{% url 'report-download' r.id %}?format=csv">CSV</a></td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="10" class="empty-state">No reports have been sent.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% load fintrix_format %}
+{% block title %}Customers - FINTRIX{% endblock %}
+{% block content %}
+<div class="welcome-row">
+  <div>
+    <div class="eyebrow">CUSTOMERS</div>
+    <h1>Customer lookup</h1>
+    <p>Find a customer by username, name or email to review their details and wallet balances while working a case.</p>
+  </div>
+</div>
+
+<section class="content-panel">
+  <div class="section-heading"><div><div class="eyebrow">SEARCH</div><h2>Find a customer</h2></div></div>
+  <form method="get" action="{% url 'investigator-customers' %}" class="inline-filter">
+    <label for="c-q">Username, name or email</label>
+    <input id="c-q" class="field" name="q" value="{{ query }}" maxlength="80" placeholder="e.g. shazil">
+    <button class="button button-primary" type="submit">Search</button>
+  </form>
+</section>
+
+<section class="content-panel" style="margin-top:18px">
+  <div class="section-heading">
+    <div><div class="eyebrow">RESULTS</div><h2>Customers</h2></div>
+    <span class="subtle-count">{{ rows|length }} found</span>
+  </div>
+  <div class="table-wrap">
+    <table class="fin-table">
+      <thead><tr><th>USERNAME</th><th>NAME</th><th>EMAIL</th><th>WALLET BALANCE</th><th>JOINED</th></tr></thead>
+      <tbody>
+      {% for row in rows %}
+        <tr>
+          <td class="reference-cell">{{ row.customer.username }}</td>
+          <td>{{ row.customer.display_name|default:"-" }}</td>
+          <td class="detail-cell">{{ row.customer.email|default:"-" }}</td>
+          <td class="amount-cell">{% for w in row.wallets %}{{ w.balance_paisa|money_paisa:"PKR" }}{% if not forloop.last %}, {% endif %}{% empty %}No wallet{% endfor %}</td>
+          <td class="date-cell">{{ row.customer.date_joined|date:"d M Y" }}</td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="5" class="empty-state">No customers match this search.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

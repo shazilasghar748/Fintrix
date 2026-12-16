@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Administration overview - FINTRIX{% endblock %}
+{% block content %}
+<div class="welcome-row">
+  <div>
+    <div class="eyebrow">ADMINISTRATION</div>
+    <h1>Overview</h1>
+    <p>Platform status and the latest recorded activity.</p>
+  </div>
+</div>
+
+<div class="ops-metrics">
+  <a class="ops-metric" href="{% url 'admin-users' %}"><small>USERS</small><strong>{{ user_count }}</strong><span>{{ active_user_count }} active</span></a>
+  <a class="ops-metric" href="{% url 'admin-disputes' %}"><small>OPEN REFUNDS</small><strong>{{ open_dispute_count }}</strong><span>Awaiting a decision</span></a>
+  <a class="ops-metric" href="{% url 'admin-alerts' %}"><small>OPEN RISK ALERTS</small><strong>{{ open_alert_count }}</strong><span>Not yet closed</span></a>
+  <a class="ops-metric" href="{% url 'admin-wallets' %}"><small>FROZEN WALLETS</small><strong>{{ frozen_wallet_count }}</strong><span>Currently frozen</span></a>
+  <a class="ops-metric" href="{% url 'admin-reports' %}"><small>INVESTIGATOR REPORTS</small><strong>{{ report_count }}</strong><span>Received</span></a>
+</div>
+
+<section class="content-panel">
+  <div class="section-heading">
+    <div><div class="eyebrow">ACTIVITY</div><h2>Recent activity</h2></div>
+    <a class="text-link" href="{% url 'admin-audit' %}">Full audit log</a>
+  </div>
+  <div class="table-wrap">
+    <table class="fin-table">
+      <thead><tr><th>TIME</th><th>USER</th><th>ACTION</th><th>TARGET</th></tr></thead>
+      <tbody>
+      {% for e in recent_audit %}
+        <tr>
+          <td class="date-cell">{{ e.created_at|date:"d M Y, H:i" }}</td>
+          <td>{{ e.actor_username|default:"system" }}</td>
+          <td>{{ e.action }}</td>
+          <td class="reference-cell">{{ e.target }}</td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="4" class="empty-state">No activity yet.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

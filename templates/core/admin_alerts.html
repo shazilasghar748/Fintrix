@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% load fintrix_format %}
+{% block title %}Risk alerts - FINTRIX{% endblock %}
+{% block content %}
+<div class="welcome-row">
+  <div>
+    <div class="eyebrow">ADMINISTRATION</div>
+    <h1>Risk alerts</h1>
+    <p>Read-only view of alerts raised by the risk rules. Investigators review and close them.</p>
+  </div>
+</div>
+
+<section class="content-panel">
+  <div class="section-heading">
+    <div><div class="eyebrow">ALERTS</div><h2>All alerts</h2></div>
+    <span class="subtle-count">{{ alerts|length }} listed</span>
+  </div>
+  <div class="table-wrap">
+    <table class="fin-table">
+      <thead><tr><th>RAISED</th><th>ALERT</th><th>TRANSFER</th><th>AMOUNT</th><th>SEVERITY</th><th>STATUS</th></tr></thead>
+      <tbody>
+      {% for alert in alerts %}
+        <tr>
+          <td class="date-cell">{{ alert.created_at|date:"d M Y, H:i" }}</td>
+          <td class="detail-cell"><strong>{{ alert.title }}</strong><br>{{ alert.details }}</td>
+          <td class="reference-cell">{{ alert.transaction.reference }}</td>
+          <td class="amount-cell">{{ alert.transaction.amount_paisa|money_paisa:"PKR" }}</td>
+          <td><span class="status-pill status-{{ alert.severity|lower }}">{{ alert.get_severity_display }}</span></td>
+          <td><span class="status-pill status-{% if alert.is_resolved %}resolved{% else %}open{% endif %}">{% if alert.is_resolved %}Closed{% else %}Open{% endif %}</span></td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="6" class="empty-state">No alerts.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

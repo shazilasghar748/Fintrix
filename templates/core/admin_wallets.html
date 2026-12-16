@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% load fintrix_format %}
+{% block title %}Wallets - FINTRIX{% endblock %}
+{% block content %}
+<div class="welcome-row">
+  <div>
+    <div class="eyebrow">ADMINISTRATION</div>
+    <h1>Wallets</h1>
+    <p>Customer wallets and their status. Freeze or reactivate a wallet from this list.</p>
+  </div>
+</div>
+
+<section class="content-panel">
+  <div class="section-heading">
+    <div><div class="eyebrow">WALLETS</div><h2>All wallets</h2></div>
+    <span class="subtle-count">{{ wallets|length }} wallets</span>
+  </div>
+  <div class="table-wrap">
+    <table class="fin-table">
+      <thead><tr><th>OWNER</th><th>WALLET ID</th><th>BALANCE</th><th>STATUS</th><th>CHANGE STATUS</th></tr></thead>
+      <tbody>
+      {% for w in wallets %}
+        <tr>
+          <td><strong>{{ w.owner.username }}</strong></td>
+          <td class="reference-cell">{{ w.id }}</td>
+          <td class="amount-cell">{{ w.balance_paisa|money_paisa:w.currency }}</td>
+          <td><span class="status-pill status-{{ w.status|lower }}">{{ w.get_status_display }}</span></td>
+          <td>
+            <form method="post" class="api-form inline-form" action="/api/admin/wallets/{{ w.id }}/freeze" data-method="POST" data-reload="1"
+                  data-success="Wallet status updated.">
+              <select class="field field-small" name="status">
+                {% for value, label in status_choices %}
+                  <option value="{{ value }}" {% if value == w.status %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+              </select>
+              <button class="button button-small button-primary" type="submit">Save</button>
+              <span class="form-feedback" role="status"></span>
+            </form>
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="5" class="empty-state">No wallets.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

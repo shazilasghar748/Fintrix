@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% load fintrix_format %}
+{% block title %}Refunds - FINTRIX{% endblock %}
+{% block content %}
+<div class="welcome-row">
+  <div>
+    <div class="eyebrow">ADMINISTRATION</div>
+    <h1>Refunds</h1>
+    <p>Disputes with their investigator recommendation. Open a request to approve or decline the refund.</p>
+  </div>
+</div>
+
+<section class="content-panel">
+  <div class="section-heading">
+    <div><div class="eyebrow">DECISIONS</div><h2>Dispute requests</h2></div>
+    <span class="subtle-count">{{ disputes|length }} listed</span>
+  </div>
+  <div class="table-wrap">
+    <table class="fin-table">
+      <thead><tr><th>OPENED</th><th>REQUESTER</th><th>TRANSFER</th><th>REQUESTED</th><th>REFUNDED</th><th>RECOMMENDATION</th><th>STATUS</th><th></th></tr></thead>
+      <tbody>
+      {% for d in disputes %}
+        <tr>
+          <td class="date-cell">{{ d.created_at|date:"d M Y" }}</td>
+          <td>{{ d.requester.username }}</td>
+          <td class="reference-cell">{{ d.transaction.reference }}</td>
+          <td class="amount-cell">{{ d.requested_amount_paisa|money_paisa:"PKR" }}</td>
+          <td class="amount-cell">{{ d.refunded_amount_paisa|money_paisa:"PKR" }}</td>
+          <td>{% if d.recommendation %}{{ d.get_recommendation_display }}{% else %}-{% endif %}</td>
+          <td><span class="status-pill status-{{ d.status|lower }}">{{ d.get_status_display }}</span></td>
+          <td><a class="button button-small button-primary" href="{% url 'approve-page' d.id %}">Open</a></td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="8" class="empty-state">No refund requests.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

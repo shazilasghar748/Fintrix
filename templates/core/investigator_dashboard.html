@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% load fintrix_format %}
+{% block title %}Investigator overview - FINTRIX{% endblock %}
+{% block content %}
+<div class="welcome-row">
+  <div>
+    <div class="eyebrow">INVESTIGATIONS</div>
+    <h1>Overview</h1>
+    <p>Open work across risk alerts, disputes and documents, with the latest transfers for review.</p>
+  </div>
+  <a class="button button-primary" href="{% url 'investigator-reports' %}">New report</a>
+</div>
+
+<div class="ops-metrics">
+  <a class="ops-metric" href="{% url 'investigator-alerts' %}"><small>OPEN ALERTS</small><strong>{{ open_alert_count }}</strong><span>{{ high_alert_count }} high severity</span></a>
+  <a class="ops-metric" href="{% url 'investigator-disputes' %}"><small>OPEN DISPUTES</small><strong>{{ open_dispute_count }}</strong><span>Awaiting a recommendation or decision</span></a>
+  <a class="ops-metric" href="{% url 'investigator-documents' %}"><small>PENDING DOCUMENTS</small><strong>{{ pending_document_count }}</strong><span>Awaiting review</span></a>
+</div>
+
+<section class="content-panel">
+  <div class="section-heading">
+    <div><div class="eyebrow">TRANSFER REVIEW</div><h2>Latest transfers</h2><p>Transfer notes are shown as entered by the customer.</p></div>
+    <span class="subtle-count">{{ notes|length }} shown</span>
+  </div>
+  <div class="table-wrap">
+    <table class="fin-table">
+      <thead><tr><th>DATE</th><th>REFERENCE</th><th>FROM</th><th>TO</th><th>AMOUNT</th><th>STATUS</th><th>NOTE</th></tr></thead>
+      <tbody>
+      {% for tx in notes %}
+        <tr>
+          <td class="date-cell">{{ tx.created_at|date:"d M Y, H:i" }}</td>
+          <td class="reference-cell">{{ tx.reference }}</td>
+          <td>{{ tx.sender_wallet.owner.display_name|default:tx.sender_wallet.owner.username }}</td>
+          <td>{{ tx.receiver_wallet.owner.display_name|default:tx.receiver_wallet.owner.username }}</td>
+          <td class="amount-cell">{{ tx.amount_paisa|money_paisa:"PKR" }}</td>
+          <td><span class="status-pill status-{{ tx.status|lower }}">{{ tx.get_status_display }}</span></td>
+          {# VULN-V7 (stored XSS): the note is customer-controlled and rendered with |safe, so markup in it runs here. #}
+          <td class="detail-cell">{{ tx.description|safe }}</td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="7" class="empty-state">No transfers to review.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

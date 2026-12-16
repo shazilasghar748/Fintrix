@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Documents - FINTRIX{% endblock %}
+{% block content %}
+<div class="welcome-row">
+  <div>
+    <div class="eyebrow">DOCUMENTS</div>
+    <h1>Documents</h1>
+    <p>Upload identity or address documents. Our team reviews each one.</p>
+  </div>
+</div>
+
+<div class="transfer-layout">
+  <section class="content-panel">
+    <div class="section-heading"><div><div class="eyebrow">UPLOAD</div><h2>Add a document</h2></div></div>
+    <form method="post" class="api-form auth-form action-form" action="/api/documents" data-method="POST" data-reload="1"
+          data-success="Document uploaded.">
+      <label for="u-type">Document type</label>
+      <select id="u-type" class="field" name="doc_type">
+        <option value="NATIONAL_ID">National ID</option>
+        <option value="PROOF_OF_ADDRESS">Proof of address</option>
+        <option value="BANK_STATEMENT">Bank statement</option>
+      </select>
+      <label for="u-file">File</label>
+      <input id="u-file" class="field field-file" type="file" name="file" required>
+      <button class="button button-primary button-full" type="submit">Upload</button>
+      <p class="form-feedback" role="status"></p>
+    </form>
+  </section>
+
+  <section class="content-panel">
+    <div class="section-heading"><div><div class="eyebrow">STATUS</div><h2>What happens next</h2></div></div>
+    <div class="guide-list">
+      <p>Documents are marked Pending review until an investigator checks them.</p>
+      <p>You will see the outcome here once a decision is made.</p>
+    </div>
+  </section>
+</div>
+
+<section class="content-panel" style="margin-top:18px">
+  <div class="section-heading">
+    <div><div class="eyebrow">YOUR FILES</div><h2>Uploaded documents</h2></div>
+    <span class="subtle-count">{{ documents|length }} total</span>
+  </div>
+  <div class="table-wrap">
+    <table class="fin-table">
+      <thead><tr><th>UPLOADED</th><th>TYPE</th><th>FILE NAME</th><th>STATUS</th></tr></thead>
+      <tbody>
+      {% for doc in documents %}
+        <tr>
+          <td class="date-cell">{{ doc.created_at|date:"d M Y" }}</td>
+          <td>{{ doc.get_doc_type_display }}</td>
+          <td class="reference-cell">{{ doc.original_name }}</td>
+          <td><span class="status-pill status-{{ doc.status|lower }}">{{ doc.get_status_display }}</span></td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="4" class="empty-state">No documents uploaded yet.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
