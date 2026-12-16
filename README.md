@@ -18,7 +18,7 @@ FINTRIX is a simulated digital-wallet platform (Easypaisa/JazzCash style) built 
 All data is synthetic. No real money, banks or personal data are used.
 
 ## Branches
-- `main`: README and project reports
+- `main`: Phase 1 application code, README and project reports
 - `vulnerable`: the Vulnerable Version (Phase 2 build)
 - `hardened`: the Hardened Version (Phase 3)
 
