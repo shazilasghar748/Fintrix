@@ -1,0 +1,3 @@
+GET /login/ HTTP/1.1
+Host: 127.0.0.1:8000
+Cookie: csrftoken=W0A2l9RMFUWbU6OiR2pFqxqulvY80tme

@@ -1,0 +1,27 @@
+POST /api/transfers HTTP/1.1
+Host: 127.0.0.1:8000
+Origin: http://localhost:8001
+Referer: http://localhost:8001/
+Cookie: csrftoken=MOYoMgp8NZDnI5vKM4h2zYK2Bs4Tb5Yz; sessionid=dxi75heyoyzysxqsrlz342t8ecdt4j3r
+Content-Type: application/json
+
+{"receiver_username": "umamah", "amount_paisa": 100, "description": "Phone recharge"}
+
+----- RESPONSE -----
+HTTP/1.1 201 Created
+Date: Fri, 04 Dec 2026 16:37:46 GMT
+Server: WSGIServer/0.2 CPython/3.12.0
+Content-Type: application/json
+Vary: Origin
+Allow: POST, OPTIONS
+X-Frame-Options: DENY
+Content-Length: 325
+Access-Control-Allow-Origin: http://localhost:8001
+Access-Control-Allow-Credentials: true
+Access-Control-Allow-Headers: Content-Type, X-CSRFToken
+Access-Control-Allow-Methods: GET, POST, PATCH, OPTIONS
+X-Content-Type-Options: nosniff
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+
+{"id":"f6c8fa46-77e2-4bd9-8879-2d453a103183","sender":"shazil","receiver":"umamah","sender_name":"Shazil Asghar","receiver_name":"Umamah Syed","amount_paisa":100,"amount":"1.00 PKR","reference":"FTX-395898F22D","description":"Phone recharge","status":"FLAGGED","risk_score":30,"created_at":"2026-12-04T21:37:46.245928+05:00"}

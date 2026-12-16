@@ -1,0 +1,27 @@
+POST /api/transfers HTTP/1.1
+Host: 127.0.0.1:8000
+Origin: http://localhost:8001
+Referer: http://localhost:8001/
+Cookie: csrftoken=9TCXl454vAaPq4JV43gUal7d9MaSJZvT; sessionid=4zmi971f5ahochq8et3wmqmfxuauy7ep
+Content-Type: application/json
+
+{"receiver_username": "umamah", "amount_paisa": 100, "pin": ""}
+
+----- RESPONSE -----
+HTTP/1.1 403 Forbidden
+Date: Fri, 04 Dec 2026 18:20:44 GMT
+Server: WSGIServer/0.2 CPython/3.12.0
+Content-Type: application/json
+Vary: Origin
+Allow: POST, OPTIONS
+X-Frame-Options: DENY
+Content-Length: 108
+Access-Control-Allow-Origin: http://localhost:8001
+Access-Control-Allow-Credentials: true
+Access-Control-Allow-Headers: Content-Type, X-CSRFToken
+Access-Control-Allow-Methods: GET, POST, PATCH, OPTIONS
+X-Content-Type-Options: nosniff
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+
+{"detail":"CSRF Failed: Origin checking failed - http://localhost:8001 does not match any trusted origins."}

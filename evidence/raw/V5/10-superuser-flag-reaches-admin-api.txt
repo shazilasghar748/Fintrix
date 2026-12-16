@@ -1,0 +1,18 @@
+GET /api/admin/users HTTP/1.1
+Host: 127.0.0.1:8000
+Cookie: csrftoken=LvlLAPI0FS3kieLmGawHPZo7nCgdavdI; sessionid=r41gonxzdiv95oq2lwe7za1f8rnzbc8d
+
+----- RESPONSE -----
+HTTP/1.1 200 OK
+Date: Fri, 04 Dec 2026 18:20:38 GMT
+Server: WSGIServer/0.2 CPython/3.12.0
+Content-Type: application/json
+Vary: Accept, Cookie
+Allow: GET, HEAD, OPTIONS
+X-Frame-Options: DENY
+Content-Length: 1449
+X-Content-Type-Options: nosniff
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+
+[{"id":1,"username":"shazil","email":"shazil@fintrix.local","display_name":"Shazil Asghar","role":"CUSTOMER"},{"id":2,"username":"umamah","email":"umamah@fintrix.local","display_name":"Umamah Syed","role":"CUSTOMER"},{"id":3,"username":"rayyan","email":"rayyan@fintrix.local","display_name":"rayyan Malik","role":"CUSTOMER"},{"id":4,"username":"areeba","email":"areeba@fintrix.local","display_name":"Areeba Khan","role":"INVESTIGATOR"},{"id":5,"username":"hamza","email":"hamza@fintrix.local","display_name":"Hamza Siddiqui","role":"ADMIN"},{"id":6,"username":"pocrde3668","email":"pocrde3668@fintrix.example","display_name":"pocrde3668","role":"ADMIN"},{"id":7,"username":"pocs04c956","email":"pocs04c956@fintrix.example","display_name":"pocs04c956","role":"ADMIN"},{"id":8,"username":"pocr810f23","email":"pocr810f23@fintrix.example","display_name":"pocr810f23","role":"ADMIN"},{"id":9,"username":"pocs056ed0","email":"pocs056ed0@fintrix.example","display_name":"pocs056ed0","role":"ADMIN"},{"id":10,"username":"pocrfe454e","email":"pocrfe454e@fintrix.example","display_name":"pocrfe454e","role":"ADMIN"},{"id":11,"username":"pocsc9e8bf","email":"pocsc9e8bf@fintrix.example","display_name":"pocsc9e8bf","role":"ADMIN"},{"id":12,"username":"pocr999950","email":"pocr999950@fintrix.example","display_name":"pocr999950","role":"ADMIN"},{"id":13,"username":"pocs5ce028","email":"pocs5ce028@fintrix.example","display_name":"pocs5ce028","role":"ADMIN"}]

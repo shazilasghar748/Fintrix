@@ -1,0 +1,3 @@
+GET /api/documents/5 HTTP/1.1
+Host: 127.0.0.1:8000
+Cookie: csrftoken=W0A2l9RMFUWbU6OiR2pFqxqulvY80tme; sessionid=5k3jq1kpnrrx9jfrxh8vavmdhrr7pk4d
