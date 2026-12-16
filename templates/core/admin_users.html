@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Users - FINTRIX{% endblock %}
+{% block content %}
+<div class="welcome-row">
+  <div>
+    <div class="eyebrow">ADMINISTRATION</div>
+    <h1>Users</h1>
+    <p>All accounts on the platform. Change a user's role from this list.</p>
+  </div>
+</div>
+
+<section class="content-panel">
+  <div class="section-heading">
+    <div><div class="eyebrow">ACCOUNTS</div><h2>User accounts</h2></div>
+    <span class="subtle-count">{{ users|length }} accounts</span>
+  </div>
+  <div class="table-wrap">
+    <table class="fin-table">
+      <thead><tr><th>ID</th><th>USERNAME</th><th>NAME</th><th>EMAIL</th><th>ROLE</th><th>ACTIVE</th><th>CHANGE ROLE</th></tr></thead>
+      <tbody>
+      {% for u in users %}
+        <tr>
+          <td>{{ u.id }}</td>
+          <td><strong>{{ u.username }}</strong></td>
+          <td>{{ u.display_name|default:"-" }}</td>
+          <td>{{ u.email|default:"-" }}</td>
+          <td><span class="role-tag">{{ u.get_role_display }}</span></td>
+          <td><span class="status-pill status-{% if u.is_active %}active{% else %}closed{% endif %}">{% if u.is_active %}Active{% else %}Inactive{% endif %}</span></td>
+          <td>
+            <form method="post" class="api-form inline-form" action="/api/admin/users/{{ u.id }}" data-method="PATCH" data-reload="1"
+                  data-success="Role updated.">
+              <select class="field field-small" name="role">
+                {% for value, label in role_choices %}
+                  <option value="{{ value }}" {% if value == u.role %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+              </select>
+              <button class="button button-small button-primary" type="submit">Save</button>
+              <span class="form-feedback" role="status"></span>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

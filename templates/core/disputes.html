@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% load fintrix_format %}
+{% block title %}Disputes - FINTRIX{% endblock %}
+{% block content %}
+<div class="welcome-row">
+  <div>
+    <div class="eyebrow">DISPUTES</div>
+    <h1>Disputes</h1>
+    <p>Ask us to review a transfer you sent. An investigator reviews each request before a decision is made.</p>
+  </div>
+</div>
+
+<div class="transfer-layout">
+  <section class="content-panel">
+    <div class="section-heading"><div><div class="eyebrow">NEW DISPUTE</div><h2>Open a dispute</h2></div></div>
+    <form method="post" class="api-form auth-form action-form" action="/api/disputes" data-method="POST" data-reload="1"
+          data-success="Dispute submitted.">
+      <label for="d-tx">Transfer</label>
+      <select id="d-tx" class="field" name="transaction_id" required>
+        <option value="">Select a transfer you sent</option>
+        {% for tx in sent %}
+          <option value="{{ tx.id }}">{{ tx.created_at|date:"d M Y" }} · {{ tx.reference }} · {{ tx.amount_paisa|money_paisa:"PKR" }}</option>
+        {% endfor %}
+      </select>
+      <label for="d-amount">Amount you are disputing (PKR, optional)</label>
+      <input id="d-amount" class="field" name="requested_amount_pkr" type="number" min="0.01" step="0.01" placeholder="Leave blank for the full amount">
+      <label for="d-reason">What happened?</label>
+      <textarea id="d-reason" class="field field-area" name="reason" maxlength="2000" placeholder="Describe the problem"></textarea>
+      <button class="button button-primary button-full" type="submit">Submit dispute</button>
+      <p class="form-feedback" role="status"></p>
+    </form>
+  </section>
+
+  <section class="content-panel">
+    <div class="section-heading"><div><div class="eyebrow">PROCESS</div><h2>How disputes work</h2></div></div>
+    <div class="guide-list">
+      <p>1. You open the dispute with the transfer and the reason.</p>
+      <p>2. An investigator reviews the request and recommends a decision.</p>
+      <p>3. An administrator decides, and any approved refund is credited to your wallet.</p>
+    </div>
+  </section>
+</div>
+
+<section class="content-panel" style="margin-top:18px">
+  <div class="section-heading">
+    <div><div class="eyebrow">YOUR REQUESTS</div><h2>Dispute history</h2></div>
+    <span class="subtle-count">{{ disputes|length }} total</span>
+  </div>
+  <div class="table-wrap">
+    <table class="fin-table">
+      <thead><tr><th>OPENED</th><th>TRANSFER</th><th>REASON</th><th>AMOUNT</th><th>STATUS</th></tr></thead>
+      <tbody>
+      {% for d in disputes %}
+        <tr>
+          <td class="date-cell">{{ d.created_at|date:"d M Y" }}</td>
+          <td class="reference-cell">{{ d.transaction.reference }}</td>
+          <td class="detail-cell">{{ d.reason|default:"-" }}</td>
+          <td class="amount-cell">{{ d.requested_amount_paisa|money_paisa:"PKR" }}</td>
+          <td><span class="status-pill status-{{ d.status|lower }}">{{ d.get_status_display }}</span></td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="5" class="empty-state">You have not opened any disputes.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

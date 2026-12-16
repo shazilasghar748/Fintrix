@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% load fintrix_format %}
+{% block title %}Refund decision - FINTRIX{% endblock %}
+{% block content %}
+<div class="welcome-row">
+  <div>
+    <div class="eyebrow">REFUNDS</div>
+    <h1>Refund decision</h1>
+    <p>Review the request and approve the refund if it is valid. An approved refund is credited to the requester's wallet.</p>
+  </div>
+  <a class="text-link" href="{% url 'admin-disputes' %}">Back to refunds</a>
+</div>
+
+<div class="transfer-layout">
+  <section class="content-panel">
+    <div class="section-heading"><div><div class="eyebrow">REQUEST</div><h2>Dispute #{{ dispute.id }}</h2></div></div>
+    <div class="profile-facts">
+      <div><small>REQUESTER</small><strong>{{ dispute.requester.username }}</strong></div>
+      <div><small>TRANSFER</small><strong>{{ dispute.transaction.reference }}</strong></div>
+      <div><small>REQUESTED</small><strong>{{ dispute.requested_amount_paisa|money_paisa:"PKR" }}</strong></div>
+      <div><small>STATUS</small><strong>{{ dispute.get_status_display }}</strong></div>
+      <div><small>RECOMMENDATION</small><strong>{% if dispute.recommendation %}{{ dispute.get_recommendation_display }}{% else %}None{% endif %}</strong></div>
+      <div><small>REFUNDED SO FAR</small><strong>{{ dispute.refunded_amount_paisa|money_paisa:"PKR" }}</strong></div>
+    </div>
+    <div class="guide-list" style="padding:18px 25px">
+      <p><strong>Reason given</strong></p>
+      <p>{{ dispute.reason|default:"No reason given." }}</p>
+    </div>
+  </section>
+
+  <section class="content-panel">
+    <div class="section-heading"><div><div class="eyebrow">DECISION</div><h2>Approve refund</h2></div></div>
+    <form method="post" class="api-form auth-form action-form" action="/api/disputes/{{ dispute.id }}/approve" data-method="POST" data-reload="1"
+          data-success="Refund approved.">
+      <button class="button button-primary button-full" type="submit">Approve refund</button>
+      <p class="form-feedback" role="status"></p>
+    </form>
+  </section>
+</div>
+{% endblock %}

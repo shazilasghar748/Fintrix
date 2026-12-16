@@ -1,0 +1,102 @@
+{% load fintrix_format %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }} - FINTRIX</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; color: #1b2433; margin: 36px; font-size: 13px; }
+    header { border-bottom: 3px solid #1f3b73; padding-bottom: 12px; margin-bottom: 20px; }
+    .brand { font-weight: bold; letter-spacing: 2px; color: #1f3b73; font-size: 14px; }
+    h1 { margin: 6px 0 4px; font-size: 22px; }
+    h2 { font-size: 15px; margin: 24px 0 8px; color: #1f3b73; border-bottom: 1px solid #d5dbe6; padding-bottom: 4px; }
+    .meta { color: #5a6578; margin: 0; }
+    table { width: 100%; border-collapse: collapse; margin-top: 6px; }
+    th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #e3e8f0; vertical-align: top; }
+    th { background: #f2f5fa; font-size: 11px; letter-spacing: 0.5px; text-transform: uppercase; color: #3d4a5f; }
+    td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .counts td:last-child { text-align: right; font-weight: bold; width: 120px; }
+    .notes { white-space: normal; background: #f7f9fc; padding: 10px 12px; border-left: 3px solid #1f3b73; }
+    .empty { color: #5a6578; font-style: italic; }
+    .warn { background: #fff7e6; border: 1px solid #f0c36d; padding: 8px 10px; margin-top: 14px; }
+    footer { margin-top: 30px; color: #5a6578; font-size: 11px; border-top: 1px solid #d5dbe6; padding-top: 8px; }
+    @media print { body { margin: 18mm; } a { color: inherit; text-decoration: none; } }
+  </style>
+</head>
+<body>
+<header>
+  <div class="brand">FINTRIX DIGITAL BANKING</div>
+  <h1>{{ title }}</h1>
+  <p class="meta">Prepared by {{ author }} on {{ when|date:"d M Y, H:i" }}.
+    {% if live %}Figures are as at this moment.{% else %}Figures were recorded when the report was sent.{% endif %}</p>
+</header>
+
+{% if not has_snapshot %}
+<p class="warn">This report was sent before the item lists were recorded. Only the figures are shown.</p>
+{% endif %}
+
+<h2>Summary</h2>
+<table class="counts">
+  <tr><td>Open risk alerts</td><td>{{ counts.open_alerts }}</td></tr>
+  <tr><td>High severity alerts</td><td>{{ counts.high_alerts }}</td></tr>
+  <tr><td>Open disputes</td><td>{{ counts.open_disputes }}</td></tr>
+  <tr><td>Pending documents</td><td>{{ counts.pending_documents }}</td></tr>
+  <tr><td>Flagged transfers</td><td>{{ counts.flagged_transfers }}</td></tr>
+</table>
+
+{% if notes %}
+<h2>Review summary and recommendations</h2>
+<p class="notes">{{ notes|linebreaksbr }}</p>
+{% endif %}
+
+<h2>Open risk alerts</h2>
+{% if snapshot.alerts %}
+<table>
+  <thead><tr><th>Reference</th><th>Alert</th><th>Severity</th><th>Details</th><th>Recorded</th></tr></thead>
+  <tbody>
+  {% for item in snapshot.alerts %}
+    <tr><td>{{ item.reference }}</td><td>{{ item.title }}</td><td>{{ item.severity }}</td><td>{{ item.details }}</td><td>{{ item.recorded }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}<p class="empty">None.</p>{% endif %}
+
+<h2>Flagged transfers</h2>
+{% if snapshot.flagged_transfers %}
+<table>
+  <thead><tr><th>Reference</th><th>From</th><th>To</th><th class="num">Amount (PKR)</th><th>Description</th><th>Recorded</th></tr></thead>
+  <tbody>
+  {% for item in snapshot.flagged_transfers %}
+    <tr><td>{{ item.reference }}</td><td>{{ item.from }}</td><td>{{ item.to }}</td><td class="num">{{ item.amount_paisa|money_paisa:"PKR" }}</td><td>{{ item.description|default:"-" }}</td><td>{{ item.recorded }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}<p class="empty">None.</p>{% endif %}
+
+<h2>Open disputes</h2>
+{% if snapshot.disputes %}
+<table>
+  <thead><tr><th>Transaction</th><th>Requested by</th><th class="num">Amount (PKR)</th><th>Status</th><th>Reason</th><th>Recorded</th></tr></thead>
+  <tbody>
+  {% for item in snapshot.disputes %}
+    <tr><td>{{ item.reference }}</td><td>{{ item.requester }}</td><td class="num">{{ item.amount_paisa|money_paisa:"PKR" }}</td><td>{{ item.status }}</td><td>{{ item.reason|default:"-" }}</td><td>{{ item.recorded }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}<p class="empty">None.</p>{% endif %}
+
+<h2>Pending documents</h2>
+{% if snapshot.documents %}
+<table>
+  <thead><tr><th>Customer</th><th>Document type</th><th>File name</th><th>Uploaded</th></tr></thead>
+  <tbody>
+  {% for item in snapshot.documents %}
+    <tr><td>{{ item.owner }}</td><td>{{ item.doc_type }}</td><td>{{ item.file_name }}</td><td>{{ item.recorded }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}<p class="empty">None.</p>{% endif %}
+
+<footer>FINTRIX Digital Banking. A demonstration environment with synthetic data.</footer>
+</body>
+</html>

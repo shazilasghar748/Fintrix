@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% load fintrix_format %}
+{% block title %}Profile - FINTRIX{% endblock %}
+{% block content %}
+<div class="welcome-row">
+  <div>
+    <div class="eyebrow">ACCOUNT</div>
+    <h1>Profile</h1>
+    <p>Your personal details and account summary.</p>
+  </div>
+</div>
+
+<div class="transfer-layout">
+  <section class="content-panel profile-panel">
+    <div class="section-heading"><div><div class="eyebrow">DETAILS</div><h2>{{ request.user.display_name|default:request.user.username }}</h2></div></div>
+    <div class="profile-facts">
+      <div><small>USERNAME</small><strong>{{ request.user.username }}</strong></div>
+      <div><small>ROLE</small><strong>{{ request.user.get_role_display }}</strong></div>
+      <div><small>EMAIL</small><strong>{{ request.user.email|default:"Not set" }}</strong></div>
+      <div><small>STATUS</small><strong>{% if request.user.is_active %}Active{% else %}Inactive{% endif %}</strong></div>
+    </div>
+  </section>
+
+  <section class="content-panel">
+    <div class="section-heading"><div><div class="eyebrow">EDIT</div><h2>Update your details</h2></div></div>
+    <form method="post" class="api-form auth-form action-form" action="/api/profile" data-method="PATCH"
+          data-success="Profile updated." data-reload="1">
+      <label for="p-name">Display name</label>
+      <input id="p-name" class="field" name="display_name" maxlength="100" value="{{ request.user.display_name }}">
+      <label for="p-email">Email</label>
+      <input id="p-email" class="field" name="email" type="email" value="{{ request.user.email }}">
+      <button class="button button-primary button-full" type="submit">Save changes</button>
+      <p class="form-feedback" role="status"></p>
+    </form>
+  </section>
+</div>
+
+{% if wallets %}
+<section class="content-panel" style="margin-top:18px">
+  <div class="section-heading"><div><div class="eyebrow">WALLETS</div><h2>Your wallets</h2></div></div>
+  <div class="table-wrap">
+    <table class="fin-table">
+      <thead><tr><th>CURRENCY</th><th>BALANCE</th><th>STATUS</th></tr></thead>
+      <tbody>
+      {% for wallet in wallets %}
+        <tr>
+          <td>{{ wallet.currency }}</td>
+          <td class="amount-cell">{{ wallet.balance_paisa|money_paisa:wallet.currency }}</td>
+          <td><span class="status-pill status-{{ wallet.status|lower }}">{{ wallet.get_status_display }}</span></td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Review document - FINTRIX{% endblock %}
+{% block content %}
+<div class="welcome-row">
+  <div>
+    <div class="eyebrow">INVESTIGATIONS</div>
+    <h1>Review document</h1>
+    <p>Open the uploaded file, check it against the account, then approve or reject it.</p>
+  </div>
+</div>
+
+<div class="transfer-layout">
+  <section class="content-panel">
+    <div class="section-heading"><div><div class="eyebrow">DETAILS</div><h2>{{ document.original_name }}</h2></div></div>
+    <div class="guide-list">
+      <p><strong>Customer:</strong> {{ document.owner.username }}</p>
+      <p><strong>Document type:</strong> {{ document.get_doc_type_display }}</p>
+      <p><strong>Uploaded:</strong> {{ document.created_at|date:"d M Y, H:i" }}</p>
+      <p><strong>Status:</strong> <span class="status-pill status-{{ document.status|lower }}">{{ document.get_status_display }}</span></p>
+      {% if document.reviewed_by %}<p><strong>Reviewed by:</strong> {{ document.reviewed_by.username }}</p>{% endif %}
+      {% if document.file %}<p><a href="{{ document.file.url }}" target="_blank" rel="noopener">Open the file in a new tab</a></p>{% endif %}
+    </div>
+  </section>
+
+  <section class="content-panel">
+    <div class="section-heading"><div><div class="eyebrow">CHECK BEFORE DECIDING</div><h2>Verification</h2></div></div>
+    <div class="guide-list">
+      <p>The name on the document matches the customer's account name.</p>
+      <p>The document is the type the customer selected.</p>
+      <p>The document is legible and not cropped or edited.</p>
+      <p>Any dates on the document are current.</p>
+    </div>
+  </section>
+</div>
+
+<section class="content-panel" style="margin-top:18px">
+  <div class="section-heading"><div><div class="eyebrow">FILE</div><h2>Preview</h2></div></div>
+  {% if not document.file %}
+    <p class="empty-state">No file is attached to this document.</p>
+  {% elif preview == "pdf" %}
+    <iframe src="{{ document.file.url }}" title="Document preview" style="width:100%;height:640px;border:1px solid #d5dbe6;border-radius:8px;background:#fff"></iframe>
+  {% elif preview == "image" %}
+    <img src="{{ document.file.url }}" alt="Document preview" style="max-width:100%;border:1px solid #d5dbe6;border-radius:8px">
+  {% else %}
+    <p class="empty-state">This file type is not previewed here. Use the link above to open it.</p>
+  {% endif %}
+</section>
+
+<section class="content-panel" style="margin-top:18px">
+  <div class="section-heading"><div><div class="eyebrow">DECISION</div><h2>Approve or reject</h2></div></div>
+  {% if document.status == "PENDING" %}
+  <form method="post" class="api-form inline-form" action="/api/documents/{{ document.id }}/review" data-method="POST" data-reload="1"
+        data-success="Decision saved.">
+    <select class="field field-small" name="status">
+      <option value="APPROVED">Approve</option>
+      <option value="REJECTED">Reject</option>
+    </select>
+    <button class="button button-small button-primary" type="submit">Save decision</button>
+    <span class="form-feedback" role="status"></span>
+  </form>
+  {% else %}
+    <p>Reviewed{% if document.reviewed_by %} by {{ document.reviewed_by.username }}{% endif %}.</p>
+  {% endif %}
+  <p style="margin-top:14px"><a href="{% url 'investigator-documents' %}">Back to documents</a></p>
+</section>
+{% endblock %}

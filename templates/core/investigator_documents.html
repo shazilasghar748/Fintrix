@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Documents - FINTRIX{% endblock %}
+{% block content %}
+<div class="welcome-row">
+  <div>
+    <div class="eyebrow">INVESTIGATIONS</div>
+    <h1>Documents</h1>
+    <p>Check uploaded identity and address documents, then approve or reject each one.</p>
+  </div>
+</div>
+
+<section class="content-panel">
+  <div class="section-heading">
+    <div><div class="eyebrow">REVIEW</div><h2>Uploaded documents</h2></div>
+    <span class="subtle-count">{{ documents|length }} listed</span>
+  </div>
+  <div class="table-wrap">
+    <table class="fin-table">
+      <thead><tr><th>UPLOADED</th><th>CUSTOMER</th><th>TYPE</th><th>FILE NAME</th><th>STATUS</th><th>DECISION</th></tr></thead>
+      <tbody>
+      {% for doc in documents %}
+        <tr>
+          <td class="date-cell">{{ doc.created_at|date:"d M Y, H:i" }}</td>
+          <td>{{ doc.owner.username }}</td>
+          <td>{{ doc.get_doc_type_display }}</td>
+          <td class="reference-cell">{{ doc.original_name }} <a href="{% url 'investigator-document' doc.id %}">Open and review</a></td>
+          <td><span class="status-pill status-{{ doc.status|lower }}">{{ doc.get_status_display }}</span></td>
+          <td>
+            {% if doc.status == "PENDING" %}
+            <form method="post" class="api-form inline-form" action="/api/documents/{{ doc.id }}/review" data-method="POST" data-reload="1"
+                  data-success="Decision saved.">
+              <select class="field field-small" name="status">
+                <option value="APPROVED">Approve</option>
+                <option value="REJECTED">Reject</option>
+              </select>
+              <button class="button button-small button-primary" type="submit">Save</button>
+              <span class="form-feedback" role="status"></span>
+            </form>
+            {% else %}
+              Reviewed{% if doc.reviewed_by %} by {{ doc.reviewed_by.username }}{% endif %}
+            {% endif %}
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="6" class="empty-state">No documents uploaded.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

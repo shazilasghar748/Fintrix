@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Reports - FINTRIX{% endblock %}
+{% block content %}
+<div class="welcome-row">
+  <div>
+    <div class="eyebrow">INVESTIGATIONS</div>
+    <h1>Reports</h1>
+    <p>Write a review and send it to the administrators with a risk report. The figures and the items behind them are taken at the moment you send.</p>
+  </div>
+</div>
+
+<div class="transfer-layout">
+  <section class="content-panel">
+    <div class="section-heading"><div><div class="eyebrow">NEW REPORT</div><h2>Write and send</h2></div></div>
+    <form class="auth-form action-form" method="post" action="{% url 'investigator-reports' %}">
+      {% csrf_token %}
+      <label for="r-title">Title</label>
+      <input id="r-title" class="field" name="title" maxlength="120" required placeholder="e.g. Weekly risk review">
+      <label for="r-notes">Summary and recommendations</label>
+      <textarea id="r-notes" class="field field-area" name="notes" maxlength="4000" rows="8"
+                placeholder="What you reviewed, what you found, and what you recommend."></textarea>
+      <button class="button button-primary button-full" type="submit">Send to administrators</button>
+    </form>
+  </section>
+
+  <section class="content-panel">
+    <div class="section-heading"><div><div class="eyebrow">INCLUDED FIGURES</div><h2>Current position</h2></div></div>
+    <div class="guide-list">
+      <p>Open risk alerts, high severity alerts, open disputes, pending documents and flagged transfers are recorded with the report, along with each item's details.</p>
+      <p>Download the current risk report at any time. It opens as a printable page with every open item listed.</p>
+      <p><a class="button button-primary" href="{% url 'investigator-risk-report' %}">Download current risk report</a></p>
+    </div>
+  </section>
+</div>
+
+<section class="content-panel" style="margin-top:18px">
+  <div class="section-heading">
+    <div><div class="eyebrow">SENT</div><h2>Your reports</h2></div>
+    <span class="subtle-count">{{ reports|length }} sent</span>
+  </div>
+  <div class="table-wrap">
+    <table class="fin-table">
+      <thead><tr><th>SENT</th><th>TITLE</th><th>OPEN ALERTS</th><th>OPEN DISPUTES</th><th>PENDING DOCS</th><th>FLAGGED</th><th>RISK REPORT</th></tr></thead>
+      <tbody>
+      {% for r in reports %}
+        <tr>
+          <td class="date-cell">{{ r.created_at|date:"d M Y, H:i" }}</td>
+          <td><strong>{{ r.title }}</strong></td>
+          <td>{{ r.open_alerts }}</td>
+          <td>{{ r.open_disputes }}</td>
+          <td>{{ r.pending_documents }}</td>
+          <td>{{ r.flagged_transfers }}</td>
+          <td><a href="{% url 'report-download' r.id %}">Report</a> &middot; <a href="{% url 'report-download' r.id %}?format=csv">CSV</a></td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="7" class="empty-state">You have not sent any reports.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% load fintrix_format %}
+{% block title %}Send money - FINTRIX{% endblock %}
+{% block content %}
+<div class="welcome-row">
+  <div>
+    <div class="eyebrow">TRANSFERS</div>
+    <h1>Send money</h1>
+    <p>Send money to another FINTRIX customer using their username.</p>
+  </div>
+</div>
+
+<div class="transfer-layout">
+  <section class="content-panel">
+    <div class="section-heading"><div><div class="eyebrow">NEW TRANSFER</div><h2>Transfer details</h2></div></div>
+    <form method="post" class="api-form auth-form action-form" action="/api/transfers" data-method="POST" data-reload="0"
+          data-success="Transfer sent." data-log="transfer-log" data-pin-popup="1">
+      <label for="t-receiver">Recipient username</label>
+      <input id="t-receiver" class="field" name="receiver_username" required placeholder="e.g. umamah">
+      <label for="t-amount">Amount (PKR)</label>
+      <input id="t-amount" class="field" name="amount_pkr" type="number" min="0.01" step="0.01" required placeholder="e.g. 500.00">
+      <input type="hidden" name="pin" value="">
+      <label for="t-note">Note (optional)</label>
+      <input id="t-note" class="field" name="description" maxlength="500" placeholder="What is this payment for?">
+      <button class="button button-primary button-full" type="submit">Send money</button>
+      <p class="form-feedback" role="status"></p>
+    </form>
+  </section>
+
+  <section class="content-panel">
+    <div class="section-heading"><div><div class="eyebrow">GUIDE</div><h2>Before you send</h2></div></div>
+    <div class="guide-list">
+      <p>Check the recipient username carefully. Transfers cannot be recalled by the sender.</p>
+      <p>Large or unusual transfers may be held for a risk review.</p>
+      <p>If a payment is wrong, open a dispute from the Disputes page.</p>
+    </div>
+  </section>
+</div>
+
+<section class="content-panel" style="margin-top:18px">
+  <div class="section-heading">
+    <div><div class="eyebrow">ACTIVITY</div><h2>Recent transfers</h2></div>
+    <span class="subtle-count">{{ transactions|length }} shown</span>
+  </div>
+  <div class="table-wrap">
+    <table class="fin-table">
+      <thead><tr><th>DATE</th><th>DESCRIPTION</th><th>COUNTERPARTY</th><th>REFERENCE</th><th>AMOUNT</th><th>STATUS</th></tr></thead>
+      <tbody id="transfer-log">
+      {% for tx in transactions %}
+        {% if tx.sender_wallet.owner_id == request.user.id %}
+          {% with other=tx.receiver_wallet.owner %}
+          <tr>
+            <td class="date-cell">{{ tx.created_at|date:"d M Y, H:i" }}</td>
+            <td><strong>{{ tx.description|default:"Transfer" }}</strong></td>
+            <td>To {{ other.display_name|default:other.username }}</td>
+            <td class="reference-cell">{{ tx.reference }}</td>
+            <td class="amount-cell outgoing">- {{ tx.amount_paisa|money_paisa:"PKR" }}</td>
+            <td><span class="status-pill status-{{ tx.status|lower }}">{{ tx.get_status_display }}</span></td>
+          </tr>
+          {% endwith %}
+        {% else %}
+          {% with other=tx.sender_wallet.owner %}
+          <tr>
+            <td class="date-cell">{{ tx.created_at|date:"d M Y, H:i" }}</td>
+            <td><strong>{{ tx.description|default:"Transfer" }}</strong></td>
+            <td>From {{ other.display_name|default:other.username }}</td>
+            <td class="reference-cell">{{ tx.reference }}</td>
+            <td class="amount-cell incoming">+ {{ tx.amount_paisa|money_paisa:"PKR" }}</td>
+            <td><span class="status-pill status-{{ tx.status|lower }}">{{ tx.get_status_display }}</span></td>
+          </tr>
+          {% endwith %}
+        {% endif %}
+      {% empty %}
+        <tr><td colspan="6" class="empty-state">No transfers yet.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% load fintrix_format %}
+{% block title %}Disputes - FINTRIX{% endblock %}
+{% block content %}
+<div class="welcome-row">
+  <div>
+    <div class="eyebrow">INVESTIGATIONS</div>
+    <h1>Disputes</h1>
+    <p>Review customer disputes and record a recommendation for the administrators.</p>
+  </div>
+</div>
+
+<section class="content-panel">
+  <div class="section-heading">
+    <div><div class="eyebrow">QUEUE</div><h2>Customer disputes</h2></div>
+    <span class="subtle-count">{{ disputes|length }} listed</span>
+  </div>
+  <div class="table-wrap">
+    <table class="fin-table">
+      <thead><tr><th>OPENED</th><th>REQUESTER</th><th>TRANSFER</th><th>REASON</th><th>AMOUNT</th><th>STATUS</th><th>RECOMMENDATION</th></tr></thead>
+      <tbody>
+      {% for d in disputes %}
+        <tr>
+          <td class="date-cell">{{ d.created_at|date:"d M Y" }}</td>
+          <td>{{ d.requester.username }}</td>
+          <td class="reference-cell">{{ d.transaction.reference }}</td>
+          <td class="detail-cell">{{ d.reason|default:"-" }}</td>
+          <td class="amount-cell">{{ d.requested_amount_paisa|money_paisa:"PKR" }}</td>
+          <td><span class="status-pill status-{{ d.status|lower }}">{{ d.get_status_display }}</span></td>
+          <td>
+            {% if d.status == "OPEN" %}
+            <form method="post" class="api-form inline-form" action="/api/disputes/{{ d.id }}/recommend" data-method="POST" data-reload="1"
+                  data-success="Recommendation recorded.">
+              <select class="field field-small" name="recommendation" required>
+                <option value="REFUND">Refund</option>
+                <option value="REJECT">Reject</option>
+              </select>
+              <input class="field field-small" name="note" maxlength="240" placeholder="Note">
+              <button class="button button-small button-primary" type="submit">Save</button>
+              <span class="form-feedback" role="status"></span>
+            </form>
+            {% else %}
+              {% if d.recommendation %}{{ d.get_recommendation_display }}{% if d.recommendation_note %}: {{ d.recommendation_note }}{% endif %}{% else %}-{% endif %}
+            {% endif %}
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="7" class="empty-state">No disputes.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
