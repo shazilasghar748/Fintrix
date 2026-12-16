@@ -1,0 +1,8 @@
+PATCH /api/admin/limits HTTP/1.1
+Host: 127.0.0.1:8000
+X-CSRFToken: DoAYFIgq0d5gwZ8TJSfuBXjDWteSoa3n
+Referer: http://127.0.0.1:8000/
+Cookie: csrftoken=DoAYFIgq0d5gwZ8TJSfuBXjDWteSoa3n; sessionid=rh40edpmadvmoa41j2r1sel87lqkp7vs
+Content-Type: application/json
+
+{"new_recipient_paisa": -1}

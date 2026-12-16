@@ -1,0 +1,8 @@
+POST /api/beneficiaries HTTP/1.1
+Host: 127.0.0.1:8000
+X-CSRFToken: FhT553M9CCIAEVJFkqgp3lOWWqNheHhj
+Referer: http://127.0.0.1:8000/
+Cookie: csrftoken=FhT553M9CCIAEVJFkqgp3lOWWqNheHhj; sessionid=xk7dob7xoif3sk1d1j9x4yohzvtxv71q
+Content-Type: application/json
+
+{"name": "Umamah rent", "recipient_username": "umamah"}

@@ -1,0 +1,3 @@
+GET /api/audit HTTP/1.1
+Host: 127.0.0.1:8000
+Cookie: csrftoken=I1axiJKxBhedUNaFBV5WhAU8ut6BXrEq; sessionid=viz2t0mm6d8zodbb41kagqksm415p3xm

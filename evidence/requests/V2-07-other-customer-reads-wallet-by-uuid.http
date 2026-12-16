@@ -1,0 +1,3 @@
+GET /api/wallets/4f827e3f-8412-4a05-8507-c2da74ddbfa9 HTTP/1.1
+Host: 127.0.0.1:8000
+Cookie: csrftoken=nslVXHpqWSvM7y7osOhQOruxOq87A1hc; sessionid=qzvbxklli5p49gy81k7qpksfkzhn7zeh

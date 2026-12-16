@@ -1,0 +1,3 @@
+GET /dashboard/ HTTP/1.1
+Host: 127.0.0.1:8000
+Cookie: csrftoken=8Y1ZnAHAhrS4Kqtw4jegbXRW1zZeY4oH; sessionid=02hoxak982adq89tta1aql446xilmy52

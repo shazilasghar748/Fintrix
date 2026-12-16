@@ -1,0 +1,5 @@
+DELETE /api/beneficiaries/4 HTTP/1.1
+Host: 127.0.0.1:8000
+X-CSRFToken: Ch6Y8EtvVwWJdvs90tgwsjF63IlqRTyF
+Referer: http://127.0.0.1:8000/
+Cookie: csrftoken=Ch6Y8EtvVwWJdvs90tgwsjF63IlqRTyF; sessionid=gplb2hyo7uczbg838wp4l327a54t2uvb

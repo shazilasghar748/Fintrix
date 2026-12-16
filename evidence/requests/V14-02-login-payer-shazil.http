@@ -1,0 +1,7 @@
+POST /login/ HTTP/1.1
+Host: 127.0.0.1:8000
+Referer: http://127.0.0.1:8000/login/
+Cookie: csrftoken=SJyZvxP7dBH91r2PUwAZac1ZHALcrUdR; sessionid=nqp1p7ubkcxha4ucqsrczz2f8vf3rgbe
+Content-Type: application/x-www-form-urlencoded
+
+username=shazil&password=FintrixDemo%212026&csrfmiddlewaretoken=SJyZvxP7dBH91r2PUwAZac1ZHALcrUdR
