@@ -1,0 +1,60 @@
+GET /login/ HTTP/1.1
+Host: 127.0.0.1:8000
+Cookie: csrftoken=crkduSfJTO0jFRLir0lRsVU6ot7sIVmd
+
+----- RESPONSE -----
+HTTP/1.1 200 OK
+Date: Fri, 11 Dec 2026 11:16:48 GMT
+Server: WSGIServer/0.2 CPython/3.12.0
+Content-Type: text/html; charset=utf-8
+X-Frame-Options: DENY
+Vary: Cookie
+Content-Length: 2028
+X-Content-Type-Options: nosniff
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+Set-Cookie: csrftoken=crkduSfJTO0jFRLir0lRsVU6ot7sIVmd; expires=Fri, 10 Dec 2027 11:16:48 GMT; Max-Age=31449600; Path=/; SameSite=Lax
+
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a2d">
+  <title>Sign in - FINTRIX</title>
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body class="">
+
+
+
+<header class="public-header">
+  <a class="brand" href="/">
+    <span class="brand-mark">F</span><span>FINTRIX</span>
+  </a>
+  <div class="public-actions">
+    <a href="/login/">Sign in</a>
+    <a class="button button-primary" href="/register/">Open an account</a>
+  </div>
+</header>
+<main class="public-main">
+
+
+
+
+<div class="auth-layout"><div class="auth-intro"><div class="eyebrow light">WELCOME BACK</div><h1>Your money,<br><span>in view.</span></h1><p>Sign in to your FINTRIX account to see your wallet and recent activity.</p><div class="auth-assurance"><span class="secure-dot"></span> Secure session-based sign-in</div></div><div class="auth-card"><div class="eyebrow">ACCOUNT ACCESS</div><h2>Sign in</h2><p>Enter your account details to continue.</p><form method="post" class="auth-form"><input type="hidden" name="csrfmiddlewaretoken" value="ClCloinAoL6TEj2iRoA9C5isDaaW7u8gECMoI0s97pW290Dq8eLQUQ2oRt7eFfkj"><label for="username">Username</label><input id="username" class="field" name="username" required autocomplete="username" placeholder="Your username"><label for="password">Password</label><input id="password" class="field" type="password" name="password" required autocomplete="current-password" placeholder="Your password"><button class="button button-primary button-full" type="submit">Continue <span>→</span></button></form><div class="auth-bottom">New to FINTRIX? <a href="/register/">Open an account</a></div><div class="auth-demo-note">Demo users and credentials are listed in the README.</div></div></div>
+
+
+</main>
+<footer class="public-footer">
+  FINTRIX Digital Banking. A demonstration environment with synthetic data.
+</footer>
+
+
+
+<script src="/static/js/fintrix.js?v=4"></script>
+
+</body>
+</html>
+

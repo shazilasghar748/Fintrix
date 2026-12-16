@@ -1,0 +1,18 @@
+GET /api/transactions HTTP/1.1
+Host: 127.0.0.1:8000
+Cookie: csrftoken=E7uZsASklT1R3WDcbxA21UEs3dNyiBO5; sessionid=67n1yhnv27b3hk08bbtbp1edv849wc1e
+
+----- RESPONSE -----
+HTTP/1.1 200 OK
+Date: Fri, 11 Dec 2026 11:48:41 GMT
+Server: WSGIServer/0.2 CPython/3.12.0
+Content-Type: application/json
+Vary: Accept, Cookie
+Allow: GET, HEAD, OPTIONS
+X-Frame-Options: DENY
+Content-Length: 2836
+X-Content-Type-Options: nosniff
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+
+[{"id":"7c004213-0261-46e4-b63c-8d166a2dac16","sender":"shazil","receiver":"umamah","sender_name":"Shazil Asghar","receiver_name":"Umamah Syed","amount_paisa":1000,"amount":"10.00 PKR","reference":"FTX-CD51E33ACC","description":"Cab","status":"FLAGGED","created_at":"2026-12-11T16:48:36.129147+05:00"},{"id":"4f5e5c57-dc49-49d2-b154-afb00d7847fe","sender":"shazil","receiver":"umamah","sender_name":"Shazil Asghar","receiver_name":"Umamah Syed","amount_paisa":1000,"amount":"10.00 PKR","reference":"FTX-B2D1034206","description":"Taxi fare","status":"FLAGGED","created_at":"2026-12-11T16:48:34.699190+05:00"},{"id":"39afb1c7-ff8e-419b-a65e-776b77a6ad2a","sender":"shazil","receiver":"umamah","sender_name":"Shazil Asghar","receiver_name":"Umamah Syed","amount_paisa":1000,"amount":"10.00 PKR","reference":"FTX-77BD05BBBC","description":"Lunch","status":"COMPLETED","created_at":"2026-12-11T16:48:33.548356+05:00"},{"id":"276acb74-25a9-4db1-b04e-fc307296802e","sender":"shazil","receiver":"rayyan","sender_name":"Shazil Asghar","receiver_name":"rayyan Malik","amount_paisa":250000,"amount":"2500.00 PKR","reference":"FTX-E4D80CDBC8","description":"Laptop repair","status":"FLAGGED","created_at":"2026-12-11T16:48:30.378736+05:00"},{"id":"20598c24-576c-441b-9bec-e84a2347415b","sender":"shazil","receiver":"umamah","sender_name":"Shazil Asghar","receiver_name":"Umamah Syed","amount_paisa":100,"amount":"1.00 PKR","reference":"FTX-E0E38E4FFB","description":"Groceries","status":"COMPLETED","created_at":"2026-12-11T16:48:24.244338+05:00"},{"id":"1c3e82e8-48b5-411c-87fc-5edd45f0df8e","sender":"umamah","receiver":"shazil","sender_name":"Umamah Syed","receiver_name":"Shazil Asghar","amount_paisa":7500,"amount":"75.00 PKR","reference":"FTX-DEMO-1005","description":"Cafe payment, Islamabad","status":"COMPLETED","created_at":"2026-12-11T16:48:05.802476+05:00"},{"id":"ba4713cb-0142-41af-b6ea-d61b3c021be4","sender":"shazil","receiver":"rayyan","sender_name":"Shazil Asghar","receiver_name":"rayyan Malik","amount_paisa":315000,"amount":"3150.00 PKR","reference":"FTX-DEMO-1004","description":"Large transfer held for review","status":"FLAGGED","created_at":"2026-12-11T16:48:05.800704+05:00"},{"id":"bd4d9b3f-5ead-4d20-8827-348b18c0cb01","sender":"rayyan","receiver":"shazil","sender_name":"rayyan Malik","receiver_name":"Shazil Asghar","amount_paisa":42000,"amount":"420.00 PKR","reference":"FTX-DEMO-1003","description":"Utility payment, Demo","status":"PENDING","created_at":"2026-12-11T16:48:05.799702+05:00"},{"id":"d9553f5d-4061-4928-a519-abffc836cc44","sender":"shazil","receiver":"umamah","sender_name":"Shazil Asghar","receiver_name":"Umamah Syed","amount_paisa":18500,"amount":"185.00 PKR","reference":"FTX-DEMO-1001","description":"Coffee House, Islamabad","status":"COMPLETED","created_at":"2026-12-11T16:48:05.796176+05:00"}]

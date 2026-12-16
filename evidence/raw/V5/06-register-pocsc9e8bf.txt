@@ -1,0 +1,20 @@
+POST /api/auth/register HTTP/1.1
+Host: 127.0.0.1:8000
+Content-Type: application/json
+
+{"username": "pocsc9e8bf", "email": "pocsc9e8bf@fintrix.example", "display_name": "pocsc9e8bf", "password": "PocPassphrase!2026"}
+
+----- RESPONSE -----
+HTTP/1.1 201 Created
+Date: Fri, 04 Dec 2026 18:07:13 GMT
+Server: WSGIServer/0.2 CPython/3.12.0
+Content-Type: application/json
+Vary: Accept
+Allow: POST, OPTIONS
+X-Frame-Options: DENY
+Content-Length: 116
+X-Content-Type-Options: nosniff
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+
+{"id":11,"username":"pocsc9e8bf","email":"pocsc9e8bf@fintrix.example","display_name":"pocsc9e8bf","role":"CUSTOMER"}

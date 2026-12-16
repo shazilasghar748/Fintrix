@@ -1,0 +1,23 @@
+PATCH /api/profile HTTP/1.1
+Host: 127.0.0.1:8000
+X-CSRFToken: yFS9sLQTVIeb3Cd9wOZ3XeUyWJZhxJVi
+Referer: http://127.0.0.1:8000/
+Cookie: csrftoken=yFS9sLQTVIeb3Cd9wOZ3XeUyWJZhxJVi; sessionid=ic9h8neacniii4pf9tw0npk848vlwyf8
+Content-Type: application/json
+
+{"role": "ADMIN"}
+
+----- RESPONSE -----
+HTTP/1.1 400 Bad Request
+Date: Fri, 11 Dec 2026 11:48:38 GMT
+Server: WSGIServer/0.2 CPython/3.12.0
+Content-Type: application/json
+Vary: Accept, Cookie
+Allow: POST, PATCH, OPTIONS
+X-Frame-Options: DENY
+Content-Length: 38
+X-Content-Type-Options: nosniff
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+
+{"detail":"Fields not editable: role"}

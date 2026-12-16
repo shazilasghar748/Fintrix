@@ -1,0 +1,20 @@
+POST /api/disputes/3/approve HTTP/1.1
+Host: 127.0.0.1:8000
+X-CSRFToken: 1vAVidKX6vC83wwNAToHSFbtgVREbJaP
+Referer: http://127.0.0.1:8000/
+Cookie: csrftoken=1vAVidKX6vC83wwNAToHSFbtgVREbJaP; sessionid=esj5s5pkjqdlk4b617zo0ckk0oiygy6v
+
+----- RESPONSE -----
+HTTP/1.1 403 Forbidden
+Date: Fri, 11 Dec 2026 11:48:34 GMT
+Server: WSGIServer/0.2 CPython/3.12.0
+Content-Type: application/json
+Vary: Accept, Cookie
+Allow: POST, OPTIONS
+X-Frame-Options: DENY
+Content-Length: 75
+X-Content-Type-Options: nosniff
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+
+{"detail":"The requester and the recommender cannot approve this dispute."}

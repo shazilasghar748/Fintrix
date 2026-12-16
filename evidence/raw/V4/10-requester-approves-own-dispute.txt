@@ -1,0 +1,20 @@
+POST /api/disputes/3/approve HTTP/1.1
+Host: 127.0.0.1:8000
+X-CSRFToken: wX5qBGwP8elt4lhbfdSizv2mofdz28Bl
+Referer: http://127.0.0.1:8000/
+Cookie: csrftoken=wX5qBGwP8elt4lhbfdSizv2mofdz28Bl; sessionid=urnsutjif2uelvfvwuhzqws90gvpcqps
+
+----- RESPONSE -----
+HTTP/1.1 403 Forbidden
+Date: Fri, 11 Dec 2026 10:30:25 GMT
+Server: WSGIServer/0.2 CPython/3.12.0
+Content-Type: application/json
+Vary: Accept, Cookie
+Allow: POST, OPTIONS
+X-Frame-Options: DENY
+Content-Length: 63
+X-Content-Type-Options: nosniff
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+
+{"detail":"You do not have permission to perform this action."}
