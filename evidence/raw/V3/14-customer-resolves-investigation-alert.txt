@@ -1,0 +1,20 @@
+POST /api/alerts/30/resolve HTTP/1.1
+Host: 127.0.0.1:8000
+X-CSRFToken: xEoR2q94PDkuOMEnMm3nETZwcImYWgJ1
+Referer: http://127.0.0.1:8000/
+Cookie: csrftoken=xEoR2q94PDkuOMEnMm3nETZwcImYWgJ1; sessionid=o45r5zqx4u0rj9buyvtridnt7whltgqu
+
+----- RESPONSE -----
+HTTP/1.1 200 OK
+Date: Fri, 04 Dec 2026 18:20:31 GMT
+Server: WSGIServer/0.2 CPython/3.12.0
+Content-Type: application/json
+Vary: Accept, Cookie
+Allow: POST, OPTIONS
+X-Frame-Options: DENY
+Content-Length: 281
+X-Content-Type-Options: nosniff
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+
+{"id":30,"transaction_reference":"FTX-B0E4E88847","transaction_note":"Laptop repair","title":"High-value transfer","details":"The transfer of PKR 2,500.00 is above the PKR 2,000.00 review limit.","severity":"HIGH","is_resolved":true,"created_at":"2026-12-04T23:20:31.615446+05:00"}

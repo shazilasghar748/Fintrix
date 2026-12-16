@@ -1,0 +1,133 @@
+GET /dashboard/ HTTP/1.1
+Host: 127.0.0.1:8000
+Cookie: csrftoken=8Y1ZnAHAhrS4Kqtw4jegbXRW1zZeY4oH; sessionid=02hoxak982adq89tta1aql446xilmy52
+
+----- RESPONSE -----
+HTTP/1.1 200 OK
+Date: Fri, 04 Dec 2026 18:21:06 GMT
+Server: WSGIServer/0.2 CPython/3.12.0
+Content-Type: text/html; charset=utf-8
+X-Frame-Options: DENY
+Vary: Cookie
+Content-Length: 6937
+X-Content-Type-Options: nosniff
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+Set-Cookie: csrftoken=8Y1ZnAHAhrS4Kqtw4jegbXRW1zZeY4oH; expires=Fri, 03 Dec 2027 18:21:06 GMT; Max-Age=31449600; Path=/; SameSite=Lax
+
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a2d">
+  <title>Overview - FINTRIX</title>
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body class="">
+
+
+
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="/dashboard/">
+      <span class="brand-mark">F</span><span>FINTRIX</span>
+    </a>
+
+    
+    <div class="sidebar-label">MY BANKING</div>
+    <nav class="side-nav">
+      <a class="nav-item active" href="/dashboard/"><span class="nav-icon">▦</span> Overview</a>
+      <a class="nav-item " href="/transfers/"><span class="nav-icon">➜</span> Send money</a>
+      <a class="nav-item " href="/beneficiaries/"><span class="nav-icon">☆</span> Beneficiaries</a>
+      <a class="nav-item " href="/statements/"><span class="nav-icon">≣</span> Statements</a>
+      <a class="nav-item " href="/disputes/"><span class="nav-icon">⇄</span> Disputes</a>
+      <a class="nav-item " href="/documents/"><span class="nav-icon">▤</span> Documents</a>
+    </nav>
+    <div class="sidebar-label" style="margin-top:22px">ACCOUNT</div>
+    <nav class="side-nav">
+      <a class="nav-item " href="/profile/"><span class="nav-icon">◉</span> Profile</a>
+    </nav>
+    
+
+    <div class="sidebar-bottom">
+      <div class="secure-note">
+        <span class="secure-dot"></span>
+        <div><strong>Account security</strong><small>Signed in</small></div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main-column">
+    <header class="topbar">
+      <div class="mobile-brand">FINTRIX</div>
+      <div class="topbar-right">
+        <div class="user-chip">
+          <span class="avatar">S</span>
+          <span class="user-chip-name">Shazil Asghar</span>
+          <span class="role-tag">Customer</span>
+        </div>
+        <form method="post" action="/logout/">
+          <input type="hidden" name="csrfmiddlewaretoken" value="Fgczp0UJYwYCVfVdxTzjGddgc5t2RBQ7D43oCqr95NGwvvezr2DpH0U23ui6Fv4E">
+          <button class="logout-button" type="submit">Sign out</button>
+        </form>
+      </div>
+    </header>
+    <main class="page-content">
+
+
+
+
+
+
+<div class="welcome-row">
+  <div>
+    <div class="eyebrow">OVERVIEW</div>
+    <h1>Good evening, Shazil Asghar</h1>
+    <p>Your balances and latest activity.</p>
+  </div>
+  <a class="button button-primary" href="/transfers/">Send money</a>
+</div>
+
+<div class="dashboard-grid">
+  <section class="balance-panel">
+    <div class="balance-panel-head">
+      <span class="panel-kicker">AVAILABLE BALANCE</span>
+      <span class="account-status">ACTIVE</span>
+    </div>
+    
+      <div class="main-balance">PKR -20,512.50</div>
+      <div class="balance-meta"><span>PKR WALLET</span><span>Active</span></div>
+    
+  </section>
+  <aside class="side-summary">
+    <div class="summary-card">
+      <span class="summary-icon blue">↔</span>
+      <div><small>TRANSFERS</small><strong>8</strong><span>Most recent shown</span></div>
+    </div>
+    <div class="summary-card">
+      <span class="summary-icon green">✓</span>
+      <div><small>COMPLETED</small><strong>44</strong><span>All time</span></div>
+    </div>
+  </aside>
+</div>
+
+<section class="content-panel">
+  <div class="section-heading">
+    <div><div class="eyebrow">ACTIVITY</div><h2>Recent transactions</h2><p>Transfers you sent or received.</p></div>
+    <a class="text-link" href="/transfers/">View all</a>
+  </div>
+  <div class="table-wrap">
+    <table class="fin-table">
+      <thead><tr><th>DATE</th><th>DESCRIPTION</th><th>COUNTERPARTY</th><th>AMOUNT</th><th>STATUS</th></tr></thead>
+      <tbody>
+      
+        
+          
+          <tr>
+            <td class="date-cell">04 Dec 2026, 23:21</td>
+            <td><strong>Large transfer after the change</strong></td>
+            <td>To Umamah Syed</td>
+            <td class="amount-cell outgoing">- PKR 3,000.00</td>
+            <td><span class="status-pill status-completed">Completed</spa

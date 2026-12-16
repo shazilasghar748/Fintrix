@@ -1,0 +1,18 @@
+GET /api/wallets/me HTTP/1.1
+Host: 127.0.0.1:8000
+Cookie: csrftoken=XErSehPSqcf3BaWTpV8IB6VNqUqqIfhX; sessionid=cb9qtnq69w42ujd3kxwxq3mfpdmx7v2r
+
+----- RESPONSE -----
+HTTP/1.1 200 OK
+Date: Wed, 02 Dec 2026 19:21:00 GMT
+Server: WSGIServer/0.2 CPython/3.12.0
+Content-Type: application/json
+Vary: Accept, Cookie
+Allow: GET, HEAD, OPTIONS
+X-Frame-Options: DENY
+Content-Length: 205
+X-Content-Type-Options: nosniff
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+
+[{"id":"b46ccf32-a3cf-482f-9dd0-478407413ad1","owner_username":"shazil","balance_paisa":1285350,"balance":"12853.50 PKR","currency":"PKR","status":"ACTIVE","created_at":"2026-12-03T00:16:04.431286+05:00"}]

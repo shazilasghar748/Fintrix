@@ -1,0 +1,136 @@
+GET /investigator/customers/?q=shazil HTTP/1.1
+Host: 127.0.0.1:8000
+Cookie: csrftoken=GgyFCoaSrbo1ffrvRKOB1N6LqYtQIJ0d; sessionid=k94s5cgkk5fyjhykq7b60cknhq6qcwtw
+
+----- RESPONSE -----
+HTTP/1.1 200 OK
+Date: Fri, 04 Dec 2026 16:24:30 GMT
+Server: WSGIServer/0.2 CPython/3.12.0
+Content-Type: text/html; charset=utf-8
+X-Frame-Options: DENY
+Vary: Cookie
+Content-Length: 3663
+X-Content-Type-Options: nosniff
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+Set-Cookie: csrftoken=GgyFCoaSrbo1ffrvRKOB1N6LqYtQIJ0d; expires=Fri, 03 Dec 2027 16:24:30 GMT; Max-Age=31449600; Path=/; SameSite=Lax
+
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a2d">
+  <title>Customers - FINTRIX</title>
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body class="">
+
+
+
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="/dashboard/">
+      <span class="brand-mark">F</span><span>FINTRIX</span>
+    </a>
+
+    
+    <div class="sidebar-label">INVESTIGATIONS</div>
+    <nav class="side-nav">
+      <a class="nav-item " href="/investigator/"><span class="nav-icon">▦</span> Overview</a>
+      <a class="nav-item " href="/investigator/alerts/"><span class="nav-icon">⚑</span> Risk alerts</a>
+      <a class="nav-item " href="/investigator/disputes/"><span class="nav-icon">⇄</span> Disputes</a>
+      <a class="nav-item active" href="/investigator/customers/"><span class="nav-icon">◉</span> Customers</a>
+      <a class="nav-item " href="/investigator/documents/"><span class="nav-icon">▤</span> Documents</a>
+      <a class="nav-item " href="/investigator/reports/"><span class="nav-icon">✎</span> Reports</a>
+    </nav>
+
+    
+
+    <div class="sidebar-bottom">
+      <div class="secure-note">
+        <span class="secure-dot"></span>
+        <div><strong>Account security</strong><small>Signed in</small></div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main-column">
+    <header class="topbar">
+      <div class="mobile-brand">FINTRIX</div>
+      <div class="topbar-right">
+        <div class="user-chip">
+          <span class="avatar">A</span>
+          <span class="user-chip-name">Areeba Khan</span>
+          <span class="role-tag">Investigator</span>
+        </div>
+        <form method="post" action="/logout/">
+          <input type="hidden" name="csrfmiddlewaretoken" value="3ezqQAtU885JIsCtc4uh4QvAr6HBsGm7zkXViOtCp9jANxTOTE8IVtrbHU0h0fca">
+          <button class="logout-button" type="submit">Sign out</button>
+        </form>
+      </div>
+    </header>
+    <main class="page-content">
+
+
+
+
+
+
+<div class="welcome-row">
+  <div>
+    <div class="eyebrow">CUSTOMERS</div>
+    <h1>Customer lookup</h1>
+    <p>Find a customer by username or display name, then review their account status before a case decision.</p>
+  </div>
+</div>
+
+<section class="content-panel">
+  <div class="section-heading"><div><div class="eyebrow">SEARCH</div><h2>Find a customer</h2></div></div>
+  <form method="get" action="/investigator/customers/" class="inline-filter">
+    <label for="c-q">Username or name</label>
+    <input id="c-q" class="field" name="q" value="shazil" placeholder="e.g. shazil">
+    <button class="button button-primary" type="submit">Search</button>
+  </form>
+</section>
+
+<section class="content-panel" style="margin-top:18px">
+  <div class="section-heading">
+    <div><div class="eyebrow">RESULTS</div><h2>Customers</h2></div>
+    <span class="subtle-count">1 shown</span>
+  </div>
+  <div class="table-wrap">
+    <table class="fin-table">
+      <thead><tr><th>USERNAME</th><th>NAME</th><th>EMAIL</th><th>ACCOUNT</th></tr></thead>
+      <tbody>
+      
+        <tr>
+          <td class="reference-cell">shazil</td>
+          <td>Shazil Asghar</td>
+          <td>shazil@fintrix.local</td>
+          <td><span class="status-pill status-completed">Active</span></td>
+        </tr>
+      
+      </tbody>
+    </table>
+  </div>
+</section>
+
+
+
+    </main>
+    <footer class="app-footer">
+      <span>FINTRIX Digital Banking</span>
+      <span>Demonstration environment with synthetic data</span>
+    </footer>
+  </div>
+</div>
+
+
+
+<script src="/static/js/fintrix.js"></script>
+
+</body>
+</html>
+
