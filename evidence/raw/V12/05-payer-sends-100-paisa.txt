@@ -1,0 +1,23 @@
+POST /api/transfers HTTP/1.1
+Host: 127.0.0.1:8000
+X-CSRFToken: sCAm8Wq6TIBEMxJWm8d3gV99iY99Y7EC
+Referer: http://127.0.0.1:8000/
+Cookie: csrftoken=sCAm8Wq6TIBEMxJWm8d3gV99iY99Y7EC; sessionid=e9xpufy4h15n4yxcggkuyitcuxmukpzn
+Content-Type: application/json
+
+{"receiver_username": "rayyan", "amount_paisa": 100, "description": "Payment for order", "pin": "1234"}
+
+----- RESPONSE -----
+HTTP/1.1 201 Created
+Date: Fri, 11 Dec 2026 10:30:45 GMT
+Server: WSGIServer/0.2 CPython/3.12.0
+Content-Type: application/json
+Vary: Accept, Cookie
+Allow: POST, OPTIONS
+X-Frame-Options: DENY
+Content-Length: 313
+X-Content-Type-Options: nosniff
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+
+{"id":"0669323b-19dd-477d-afc2-fca085302979","sender":"shazil","receiver":"rayyan","sender_name":"Shazil Asghar","receiver_name":"rayyan Malik","amount_paisa":100,"amount":"1.00 PKR","reference":"FTX-EA253E74FA","description":"Payment for order","status":"FLAGGED","created_at":"2026-12-11T15:30:45.024266+05:00"}

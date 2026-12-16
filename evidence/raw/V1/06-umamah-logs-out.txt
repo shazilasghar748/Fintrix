@@ -1,0 +1,21 @@
+POST /api/auth/logout HTTP/1.1
+Host: 127.0.0.1:8000
+X-CSRFToken: ughWUKe7YD7qRsXCMmsg5Hn2iFZGRhd2
+Referer: http://127.0.0.1:8000/
+Cookie: csrftoken=ughWUKe7YD7qRsXCMmsg5Hn2iFZGRhd2
+
+----- RESPONSE -----
+HTTP/1.1 200 OK
+Date: Fri, 11 Dec 2026 11:48:21 GMT
+Server: WSGIServer/0.2 CPython/3.12.0
+Content-Type: application/json
+Vary: Accept, Cookie
+Allow: POST, OPTIONS
+X-Frame-Options: DENY
+Content-Length: 31
+X-Content-Type-Options: nosniff
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+Set-Cookie: sessionid=""; expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; Path=/; SameSite=Lax
+
+{"detail":"Logout successful."}

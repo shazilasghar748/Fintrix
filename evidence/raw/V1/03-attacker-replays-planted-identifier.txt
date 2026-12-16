@@ -1,0 +1,18 @@
+GET /api/auth/me HTTP/1.1
+Host: 127.0.0.1:8000
+
+----- RESPONSE -----
+HTTP/1.1 403 Forbidden
+Date: Fri, 11 Dec 2026 11:48:20 GMT
+Server: WSGIServer/0.2 CPython/3.12.0
+Content-Type: application/json
+Vary: Accept, Cookie
+Allow: GET, HEAD, OPTIONS
+X-Frame-Options: DENY
+Content-Length: 58
+X-Content-Type-Options: nosniff
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+Set-Cookie: sessionid=""; expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; Path=/; SameSite=Lax
+
+{"detail":"Authentication credentials were not provided."}

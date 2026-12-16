@@ -1,0 +1,23 @@
+POST /api/disputes/5/approve HTTP/1.1
+Host: 127.0.0.1:8000
+X-CSRFToken: o4iweVBEuI2uFN4cE332U23lYK8G6ZEX
+Referer: http://127.0.0.1:8000/
+Cookie: csrftoken=o4iweVBEuI2uFN4cE332U23lYK8G6ZEX; sessionid=gv1s54wbdl3ri8th003cxxa0eih5j4zf
+Content-Type: application/json
+
+{"amount_paisa": 100}
+
+----- RESPONSE -----
+HTTP/1.1 200 OK
+Date: Fri, 11 Dec 2026 11:49:05 GMT
+Server: WSGIServer/0.2 CPython/3.12.0
+Content-Type: application/json
+Vary: Accept, Cookie
+Allow: POST, OPTIONS
+X-Frame-Options: DENY
+Content-Length: 333
+X-Content-Type-Options: nosniff
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+
+{"id":5,"transaction":"a880e175-cbc8-4629-862a-85df6140b5ca","transaction_reference":"FTX-3DE31F2796","requester_username":"shazil","reason":"PoC refund","requested_amount_paisa":100,"status":"APPROVED","recommendation":"REFUND","recommendation_note":"PoC","refunded_amount_paisa":100,"created_at":"2026-12-11T16:49:05.143999+05:00"}
