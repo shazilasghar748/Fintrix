@@ -1,0 +1,17 @@
+GET /media/documents/doc-5-statement.html HTTP/1.1
+Host: 127.0.0.1:8000
+
+----- RESPONSE -----
+HTTP/1.1 200 OK
+Date: Fri, 04 Dec 2026 18:20:46 GMT
+Server: WSGIServer/0.2 CPython/3.12.0
+Content-Type: text/html
+Content-Length: 60
+Content-Disposition: inline; filename="doc-5-statement.html"
+Last-Modified: Fri, 04 Dec 2026 18:20:46 GMT
+X-Frame-Options: DENY
+X-Content-Type-Options: nosniff
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+
+<html><body>FINTRIX-V10-SYNTHETIC-HTML-PAYLOAD</body></html>

@@ -1,0 +1,130 @@
+GET /admin/disputes/20/approve-page/ HTTP/1.1
+Host: 127.0.0.1:8000
+Cookie: csrftoken=uXg47XY6GyIuzusH0RgVhqlIaMVLLVUg; sessionid=i9z5dhcw82vds4xb35n0oi7423pggpjb
+
+----- RESPONSE -----
+HTTP/1.1 200 OK
+Date: Fri, 04 Dec 2026 18:20:57 GMT
+Server: WSGIServer/0.2 CPython/3.12.0
+Content-Type: text/html; charset=utf-8
+Vary: Cookie
+Content-Length: 4065
+X-Content-Type-Options: nosniff
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+Set-Cookie: csrftoken=uXg47XY6GyIuzusH0RgVhqlIaMVLLVUg; expires=Fri, 03 Dec 2027 18:20:57 GMT; Max-Age=31449600; Path=/; SameSite=Lax
+
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a2d">
+  <title>Refund decision - FINTRIX</title>
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body class="">
+
+
+
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="/dashboard/">
+      <span class="brand-mark">F</span><span>FINTRIX</span>
+    </a>
+
+    
+    <div class="sidebar-label">ADMINISTRATION</div>
+    <nav class="side-nav">
+      <a class="nav-item " href="/admin-dashboard/"><span class="nav-icon">▦</span> Overview</a>
+      <a class="nav-item " href="/admin/users/"><span class="nav-icon">◉</span> Users</a>
+      <a class="nav-item " href="/admin/wallets/"><span class="nav-icon">▣</span> Wallets</a>
+      <a class="nav-item active" href="/admin/disputes/"><span class="nav-icon">⇄</span> Refunds</a>
+      <a class="nav-item " href="/admin/alerts/"><span class="nav-icon">⚑</span> Risk alerts</a>
+      <a class="nav-item " href="/admin/limits/"><span class="nav-icon">⚙</span> Risk limits</a>
+      <a class="nav-item " href="/admin/reports/"><span class="nav-icon">✎</span> Investigator reports</a>
+      <a class="nav-item " href="/admin/audit/"><span class="nav-icon">≡</span> Audit log</a>
+    </nav>
+
+    
+
+    <div class="sidebar-bottom">
+      <div class="secure-note">
+        <span class="secure-dot"></span>
+        <div><strong>Account security</strong><small>Signed in</small></div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main-column">
+    <header class="topbar">
+      <div class="mobile-brand">FINTRIX</div>
+      <div class="topbar-right">
+        <div class="user-chip">
+          <span class="avatar">H</span>
+          <span class="user-chip-name">Hamza Siddiqui</span>
+          <span class="role-tag">Admin</span>
+        </div>
+        <form method="post" action="/logout/">
+          <input type="hidden" name="csrfmiddlewaretoken" value="8m3Zp1mGdkeot3q1ML8eAryDOqlcdnYOs99TmOaCJIMISnIyCseZHHJbO26NO8IU">
+          <button class="logout-button" type="submit">Sign out</button>
+        </form>
+      </div>
+    </header>
+    <main class="page-content">
+
+
+
+
+
+
+<div class="welcome-row">
+  <div>
+    <div class="eyebrow">REFUNDS</div>
+    <h1>Refund decision</h1>
+    <p>Review the request and approve the refund if it is valid. An approved refund is credited to the requester's wallet.</p>
+  </div>
+  <a class="text-link" href="/admin/disputes/">Back to refunds</a>
+</div>
+
+<div class="transfer-layout">
+  <section class="content-panel">
+    <div class="section-heading"><div><div class="eyebrow">REQUEST</div><h2>Dispute #20</h2></div></div>
+    <div class="profile-facts">
+      <div><small>REQUESTER</small><strong>shazil</strong></div>
+      <div><small>TRANSFER</small><strong>FTX-9E04B89090</strong></div>
+      <div><small>REQUESTED</small><strong>PKR 1.00</strong></div>
+      <div><small>STATUS</small><strong>Open</strong></div>
+      <div><small>RECOMMENDATION</small><strong>None</strong></div>
+      <div><small>REFUNDED SO FAR</small><strong>PKR 0.00</strong></div>
+    </div>
+    <div class="guide-list" style="padding:18px 25px">
+      <p><strong>Reason given</strong></p>
+      <p>PoC dispute</p>
+    </div>
+  </section>
+
+  <section class="content-panel">
+    <div class="section-heading"><div><div class="eyebrow">DECISION</div><h2>Approve refund</h2></div></div>
+    <form method="post" class="api-form auth-form action-form" action="/api/disputes/20/approve" data-method="POST" data-reload="1"
+          data-success="Refund approved.">
+      <button class="button button-primary button-full" type="submit">Approve refund</button>
+      <p class="form-feedback" role="status"></p>
+    </form>
+  </section>
+</div>
+
+
+
+    </main>
+    <footer class="app-footer">
+      <span>FINTRIX Digital Banking</span>
+      <span>Demonstration environment with synthetic data</span>
+    </footer>
+  </div>
+</div>
+
+
+
+<script src="/

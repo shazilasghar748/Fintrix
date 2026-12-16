@@ -1,0 +1,23 @@
+POST /login/ HTTP/1.1
+Host: 127.0.0.1:8000
+Referer: http://127.0.0.1:8000/login/
+Cookie: csrftoken=boYHtwLVMLW0QQmqU27IP16jRDqVRrWm; sessionid=1237s6c7tm95z92qv4qg2xphl8wcver1
+Content-Type: application/x-www-form-urlencoded
+
+username=shazil&password=FintrixDemo%212026&csrfmiddlewaretoken=boYHtwLVMLW0QQmqU27IP16jRDqVRrWm
+
+----- RESPONSE -----
+HTTP/1.1 302 Found
+Date: Fri, 04 Dec 2026 18:20:46 GMT
+Server: WSGIServer/0.2 CPython/3.12.0
+Content-Type: text/html; charset=utf-8
+Location: /dashboard/
+X-Frame-Options: DENY
+Content-Length: 0
+Vary: Cookie
+X-Content-Type-Options: nosniff
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+Set-Cookie: sessionid=1237s6c7tm95z92qv4qg2xphl8wcver1; expires=Fri, 18 Dec 2026 18:20:46 GMT; HttpOnly; Max-Age=1209600; Path=/; SameSite=Lax
+
+

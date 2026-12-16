@@ -1,0 +1,26 @@
+POST /api/transfers HTTP/1.1
+Host: 127.0.0.1:8000
+Origin: http://localhost:8001
+Cookie: csrftoken=UXgygxvTzYlk32BsN1SRlgr8ZldhraeA; sessionid=ood07h77db3t9ogjz4mv76i9pnm0rlcp
+Content-Type: application/json
+
+{"receiver_username": "umamah", "amount_paisa": 100, "description": "Utility bill"}
+
+----- RESPONSE -----
+HTTP/1.1 201 Created
+Date: Fri, 04 Dec 2026 16:38:06 GMT
+Server: WSGIServer/0.2 CPython/3.12.0
+Content-Type: application/json
+Vary: Origin
+Allow: POST, OPTIONS
+X-Frame-Options: DENY
+Content-Length: 323
+Access-Control-Allow-Origin: http://localhost:8001
+Access-Control-Allow-Credentials: true
+Access-Control-Allow-Headers: Content-Type, X-CSRFToken
+Access-Control-Allow-Methods: GET, POST, PATCH, OPTIONS
+X-Content-Type-Options: nosniff
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+
+{"id":"e5184935-855a-4cf3-8d78-3b5d09a54864","sender":"shazil","receiver":"umamah","sender_name":"Shazil Asghar","receiver_name":"Umamah Syed","amount_paisa":100,"amount":"1.00 PKR","reference":"FTX-7C4434573D","description":"Utility bill","status":"FLAGGED","risk_score":30,"created_at":"2026-12-04T21:38:05.994625+05:00"}

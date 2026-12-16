@@ -1,0 +1,121 @@
+GET /investigator/ HTTP/1.1
+Host: 127.0.0.1:8000
+Cookie: csrftoken=OOsBpvJwtMxDm832NulHPwBFlilKazIU; sessionid=152ghhco9iy2w1s59rvpwwyspnp1verx
+
+----- RESPONSE -----
+HTTP/1.1 200 OK
+Date: Wed, 02 Dec 2026 19:21:28 GMT
+Server: WSGIServer/0.2 CPython/3.12.0
+Content-Type: text/html; charset=utf-8
+X-Frame-Options: DENY
+Vary: Cookie
+Content-Length: 23289
+X-Content-Type-Options: nosniff
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+Set-Cookie: csrftoken=OOsBpvJwtMxDm832NulHPwBFlilKazIU; expires=Wed, 01 Dec 2027 19:21:28 GMT; Max-Age=31449600; Path=/; SameSite=Lax
+
+
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a2d">
+  <title>Risk review â€” FINTRIX</title>
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body class="">
+
+
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="/dashboard/">
+      <span class="brand-mark">F</span><span>FINTRIX</span>
+    </a>
+    <div class="sidebar-label">WORKSPACE</div>
+    <nav class="side-nav">
+      <a class="nav-item " href="/dashboard/">
+        <span class="nav-icon">▦</span> Overview
+      </a>
+      
+        <a class="nav-item active" href="/investigator/">
+          <span class="nav-icon">⌕</span> Risk review
+        </a>
+      
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="secure-note">
+        <span class="secure-dot"></span>
+        <div><strong>Account security</strong><small>FINTRIX environment</small></div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main-column">
+    <header class="topbar">
+      <div class="mobile-brand">FINTRIX</div>
+      <div class="topbar-right">
+        <span class="environment-tag">Digital Banking</span>
+        <div class="user-chip">
+          <span class="avatar">A</span>
+          <span class="user-chip-name">Areeba Khan</span>
+        </div>
+        <form method="post" action="/logout/">
+          <input type="hidden" name="csrfmiddlewaretoken" value="fQ4WRQyUNwfM6ymioj3s9fcuYbQqcXioTumn6b7g68Cfiwfa1DeZOBDZ9j10cmQ8">
+          <button class="logout-button" type="submit">Sign out</button>
+        </form>
+      </div>
+    </header>
+    <main class="page-content">
+
+
+
+
+
+
+<div class="welcome-row"><div><div class="eyebrow">FINTRIX OPERATIONS</div><h1>Risk review</h1><p>Review flagged activity, customer disputes and verification documents.</p></div><span class="date-label">OPERATIONS WORKSPACE <span>â— Active</span></span></div>
+
+<div class="ops-metrics">
+  <div class="ops-metric"><small>OPEN ALERTS</small><strong>8</strong><span>Require review</span></div>
+  <div class="ops-metric"><small>HIGH SEVERITY</small><strong>1</strong><span>Priority queue</span></div>
+  <div class="ops-metric"><small>DISPUTES</small><strong>6</strong><span>Shown in this queue</span></div>
+</div>
+
+<section class="content-panel">
+  <div class="section-heading"><div><div class="eyebrow">MONITORING QUEUE</div><h2>Investigation alerts</h2><p>Alerts are generated from synthetic demonstration transactions.</p></div></div>
+  <div class="table-wrap">
+    <table class="fin-table">
+      <thead><tr><th>ALERT</th><th>TRANSACTION</th><th>SEVERITY</th><th>DETAILS</th><th>ACTION</th></tr></thead>
+      <tbody>
+      
+        <tr>
+          <td><strong>Unusual transaction pattern</strong></td>
+          <td class="reference-cell">FTX-DEMO-1004</td>
+          <td><span class="status-pill status-high">High</span></td>
+          <td class="detail-cell">Synthetic demonstration alert. Review the transaction context; no real funds or customer activity are involved.</td>
+          <td>
+            
+            <form class="api-form inline-form" action="/api/alerts/1/resolve" data-method="POST" data-reload="1">
+              <button class="button button-small" type="submit">Resolve</button>
+            </form>
+            
+          </td>
+        </tr>
+      
+        <tr>
+          <td><strong>High-value transfer</strong></td>
+          <td class="reference-cell">FTX-00A746764A</td>
+          <td><span class="status-pill status-high">High</span></td>
+          <td class="detail-cell">Amount 250000 paisa is above the 200000 paisa threshold.</td>
+          <td>
+            <span class="status-pill status-resolved">Resolved</span>
+          </td>
+        </tr>
+      
+        <tr>
+          <td><strong>Transfer velocity</strong></td>
+          <td class="reference-cell">FTX-90A128850D</td>
+          <td><span class="status-pill status-medium">Medium</span></td>
+          <td class="

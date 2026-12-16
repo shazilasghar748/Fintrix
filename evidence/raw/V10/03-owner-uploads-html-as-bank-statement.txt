@@ -1,0 +1,23 @@
+POST /api/documents HTTP/1.1
+Host: 127.0.0.1:8000
+X-CSRFToken: boYHtwLVMLW0QQmqU27IP16jRDqVRrWm
+Referer: http://127.0.0.1:8000/
+Cookie: csrftoken=boYHtwLVMLW0QQmqU27IP16jRDqVRrWm; sessionid=1237s6c7tm95z92qv4qg2xphl8wcver1
+Content-Type: application/x-www-form-urlencoded
+
+doc_type=BANK_STATEMENT
+
+----- RESPONSE -----
+HTTP/1.1 201 Created
+Date: Fri, 04 Dec 2026 18:20:46 GMT
+Server: WSGIServer/0.2 CPython/3.12.0
+Content-Type: application/json
+Vary: Accept, Cookie
+Allow: POST, OPTIONS
+X-Frame-Options: DENY
+Content-Length: 213
+X-Content-Type-Options: nosniff
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+
+{"id":5,"owner_username":"shazil","doc_type":"BANK_STATEMENT","original_name":"statement.html","status":"PENDING","file_url":"/media/documents/doc-5-statement.html","created_at":"2026-12-04T23:20:46.278065+05:00"}

@@ -1,0 +1,18 @@
+GET /api/auth/me HTTP/1.1
+Host: 127.0.0.1:8000
+Cookie: sessionid=hzmbd7itcr7ruwjoh6yr3pz5e8ci449h
+
+----- RESPONSE -----
+HTTP/1.1 200 OK
+Date: Wed, 02 Dec 2026 19:20:57 GMT
+Server: WSGIServer/0.2 CPython/3.12.0
+Content-Type: application/json
+Vary: Accept, Cookie
+Allow: GET, HEAD, OPTIONS
+X-Frame-Options: DENY
+Content-Length: 106
+X-Content-Type-Options: nosniff
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+
+{"id":2,"username":"umamah","email":"umamah@fintrix.local","display_name":"Umamah Syed","role":"CUSTOMER"}

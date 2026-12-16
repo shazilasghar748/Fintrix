@@ -1,0 +1,18 @@
+GET /api/documents/5 HTTP/1.1
+Host: 127.0.0.1:8000
+Cookie: csrftoken=W0A2l9RMFUWbU6OiR2pFqxqulvY80tme; sessionid=5k3jq1kpnrrx9jfrxh8vavmdhrr7pk4d
+
+----- RESPONSE -----
+HTTP/1.1 200 OK
+Date: Fri, 04 Dec 2026 18:20:47 GMT
+Server: WSGIServer/0.2 CPython/3.12.0
+Content-Type: application/json
+Vary: Accept, Cookie
+Allow: GET, HEAD, OPTIONS
+X-Frame-Options: DENY
+Content-Length: 213
+X-Content-Type-Options: nosniff
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+
+{"id":5,"owner_username":"shazil","doc_type":"BANK_STATEMENT","original_name":"statement.html","status":"PENDING","file_url":"/media/documents/doc-5-statement.html","created_at":"2026-12-04T23:20:46.278065+05:00"}
