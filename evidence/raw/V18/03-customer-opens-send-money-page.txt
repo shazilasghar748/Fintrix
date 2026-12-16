@@ -1,0 +1,120 @@
+GET /transfers/ HTTP/1.1
+Host: 127.0.0.1:8000
+Cookie: csrftoken=ek8sgrW3bB74IUIFbKRaQ6jWDXESgrJT; sessionid=cmg5rssfamz0btor4mwgbxf01obvukzf
+
+----- RESPONSE -----
+HTTP/1.1 200 OK
+Date: Fri, 11 Dec 2026 11:49:19 GMT
+Server: WSGIServer/0.2 CPython/3.12.0
+Content-Type: text/html; charset=utf-8
+X-Frame-Options: DENY
+Vary: Cookie
+Content-Length: 15417
+X-Content-Type-Options: nosniff
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+Set-Cookie: csrftoken=ek8sgrW3bB74IUIFbKRaQ6jWDXESgrJT; expires=Fri, 10 Dec 2027 11:49:19 GMT; Max-Age=31449600; Path=/; SameSite=Lax
+
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a2d">
+  <title>Send money - FINTRIX</title>
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body class="">
+
+
+
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="/dashboard/">
+      <span class="brand-mark">F</span><span>FINTRIX</span>
+    </a>
+
+    
+    <div class="sidebar-label">MY BANKING</div>
+    <nav class="side-nav">
+      <a class="nav-item " href="/dashboard/"><span class="nav-icon">▦</span> Overview</a>
+      <a class="nav-item active" href="/transfers/"><span class="nav-icon">➜</span> Send money</a>
+      <a class="nav-item " href="/beneficiaries/"><span class="nav-icon">☆</span> Beneficiaries</a>
+      <a class="nav-item " href="/statements/"><span class="nav-icon">≣</span> Statements</a>
+      <a class="nav-item " href="/disputes/"><span class="nav-icon">⇄</span> Disputes</a>
+      <a class="nav-item " href="/documents/"><span class="nav-icon">▤</span> Documents</a>
+    </nav>
+    <div class="sidebar-label" style="margin-top:22px">ACCOUNT</div>
+    <nav class="side-nav">
+      <a class="nav-item " href="/profile/"><span class="nav-icon">◉</span> Profile</a>
+    </nav>
+    
+
+    <div class="sidebar-bottom">
+      <div class="secure-note">
+        <span class="secure-dot"></span>
+        <div><strong>Account security</strong><small>Signed in</small></div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main-column">
+    <header class="topbar">
+      <div class="mobile-brand">FINTRIX</div>
+      <div class="topbar-right">
+        <div class="user-chip">
+          <span class="avatar">S</span>
+          <span class="user-chip-name">Shazil Asghar</span>
+          <span class="role-tag">Customer</span>
+        </div>
+        <form method="post" action="/logout/">
+          <input type="hidden" name="csrfmiddlewaretoken" value="NXvP1pjd1Hl1PV9bwH6vFdwziE4kc8LcR7t77G5628iVnFHGxhNvl9FlLry2ipkV">
+          <button class="logout-button" type="submit">Sign out</button>
+        </form>
+      </div>
+    </header>
+    <main class="page-content">
+
+
+
+
+
+
+<div class="welcome-row">
+  <div>
+    <div class="eyebrow">TRANSFERS</div>
+    <h1>Send money</h1>
+    <p>Send money to another FINTRIX customer using their username.</p>
+  </div>
+</div>
+
+<div class="transfer-layout">
+  <section class="content-panel">
+    <div class="section-heading"><div><div class="eyebrow">NEW TRANSFER</div><h2>Transfer details</h2></div></div>
+    <form method="post" class="api-form auth-form action-form" action="/api/transfers" data-method="POST" data-reload="0"
+          data-success="Transfer sent." data-log="transfer-log" data-pin-popup="1">
+      <label for="t-receiver">Recipient username</label>
+      <input id="t-receiver" class="field" name="receiver_username" required placeholder="e.g. umamah">
+      <label for="t-amount">Amount (PKR)</label>
+      <input id="t-amount" class="field" name="amount_pkr" type="number" min="0.01" step="0.01" required placeholder="e.g. 500.00">
+      <input type="hidden" name="pin" value="">
+      <label for="t-note">Note (optional)</label>
+      <input id="t-note" class="field" name="description" maxlength="500" placeholder="What is this payment for?">
+      <button class="button button-primary button-full" type="submit">Send money</button>
+      <p class="form-feedback" role="status"></p>
+    </form>
+  </section>
+
+  <section class="content-panel">
+    <div class="section-heading"><div><div class="eyebrow">GUIDE</div><h2>Before you send</h2></div></div>
+    <div class="guide-list">
+      <p>Check the recipient username carefully. Transfers cannot be recalled by the sender.</p>
+      <p>Large or unusual transfers may be held for a risk review.</p>
+      <p>If a payment is wrong, open a dispute from the Disputes page.</p>
+    </div>
+  </section>
+</div>
+
+<section class="content-panel" style="margin-top:18px">
+  <

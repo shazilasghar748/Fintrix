@@ -1,0 +1,23 @@
+PATCH /api/admin/limits HTTP/1.1
+Host: 127.0.0.1:8000
+X-CSRFToken: gp7HWpPzNd9f6cMcyErCfefKNA95P2qa
+Referer: http://127.0.0.1:8000/
+Cookie: csrftoken=gp7HWpPzNd9f6cMcyErCfefKNA95P2qa; sessionid=ih0b7i1qoxp2p12rblbi9eichxf4o31k
+Content-Type: application/json
+
+{"high_amount_paisa": 1000000000000, "velocity_count": 1000}
+
+----- RESPONSE -----
+HTTP/1.1 400 Bad Request
+Date: Fri, 11 Dec 2026 11:49:16 GMT
+Server: WSGIServer/0.2 CPython/3.12.0
+Content-Type: application/json
+Vary: Accept, Cookie
+Allow: GET, PATCH, HEAD, OPTIONS
+X-Frame-Options: DENY
+Content-Length: 65
+X-Content-Type-Options: nosniff
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+
+{"detail":"high_amount_paisa must be between 1000 and 10000000."}

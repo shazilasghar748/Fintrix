@@ -1,0 +1,18 @@
+GET /api/investigator/customers?q=shazil HTTP/1.1
+Host: 127.0.0.1:8000
+Cookie: csrftoken=GgyFCoaSrbo1ffrvRKOB1N6LqYtQIJ0d; sessionid=k94s5cgkk5fyjhykq7b60cknhq6qcwtw
+
+----- RESPONSE -----
+HTTP/1.1 200 OK
+Date: Fri, 04 Dec 2026 16:24:30 GMT
+Server: WSGIServer/0.2 CPython/3.12.0
+Content-Type: application/json
+Vary: Accept, Cookie
+Allow: GET, HEAD, OPTIONS
+X-Frame-Options: DENY
+Content-Length: 442
+X-Content-Type-Options: nosniff
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+
+[{"id":1,"password":"pbkdf2_sha256$1000000$LaY90qtPg15wE68OFMgg3d$LnBTxAQMS+GCd07mWp/V2PhmbSrFx6XtVvnF7wMsXuc=","last_login":"2026-12-04T21:24:28.580530+05:00","is_superuser":false,"username":"shazil","first_name":"Shazil","last_name":"Asghar","email":"shazil@fintrix.local","is_staff":false,"is_active":true,"date_joined":"2026-12-04T21:23:39.819586+05:00","role":"CUSTOMER","display_name":"Shazil Asghar","groups":[],"user_permissions":[]}]

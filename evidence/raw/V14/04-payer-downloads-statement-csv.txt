@@ -1,0 +1,47 @@
+GET /statements/export.csv HTTP/1.1
+Host: 127.0.0.1:8000
+Cookie: csrftoken=R1QM3oeA5F3RJIPs6uAG4spWmrHVbkJ0; sessionid=94olk79c95gb0ub8mg05ql259yvzbacd
+
+----- RESPONSE -----
+HTTP/1.1 200 OK
+Date: Fri, 11 Dec 2026 11:49:10 GMT
+Server: WSGIServer/0.2 CPython/3.12.0
+Content-Type: text/csv
+Content-Disposition: attachment; filename="fintrix-statement.csv"
+X-Frame-Options: DENY
+Content-Length: 2274
+Vary: Cookie
+X-Content-Type-Options: nosniff
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+
+Date,Reference,Direction,Counterparty,Amount (PKR),Status,Description
+2026-12-11 11:49,FTX-8320C0009E,Debit,umamah,1.00,Flagged,'=1+1
+2026-12-11 11:49,FTX-3141892085,Debit,umamah,1.00,Flagged,Pocket money
+2026-12-11 11:49,FTX-3DE31F2796,Debit,rayyan,1.00,Flagged,Payment for order
+2026-12-11 11:48,FTX-4A3FCA4452,Credit,rayyan,100.00,Flagged,Monthly savings
+2026-12-11 11:48,FTX-87387002ED,Credit,rayyan,100.00,Flagged,Monthly savings
+2026-12-11 11:48,FTX-CAD1DDE42E,Credit,rayyan,100.00,Flagged,Monthly savings
+2026-12-11 11:48,FTX-4C35D0B5D7,Credit,rayyan,100.00,Flagged,Monthly savings
+2026-12-11 11:48,FTX-221FA7EEFE,Credit,rayyan,100.00,Flagged,Monthly savings
+2026-12-11 11:48,FTX-B475C6B15D,Credit,rayyan,100.00,Flagged,Monthly savings
+2026-12-11 11:48,FTX-7C072E2DC0,Credit,rayyan,100.00,Flagged,Monthly savings
+2026-12-11 11:48,FTX-2B1702DB2B,Credit,rayyan,100.00,Flagged,Monthly savings
+2026-12-11 11:48,FTX-B15BFBAD35,Credit,rayyan,100.00,Flagged,Monthly savings
+2026-12-11 11:48,FTX-48AE01F6C1,Credit,rayyan,100.00,Flagged,Monthly savings
+2026-12-11 11:48,FTX-C522CC9B66,Credit,rayyan,100.00,Completed,Monthly savings
+2026-12-11 11:48,FTX-2E7FACDA21,Credit,rayyan,100.00,Completed,Monthly savings
+2026-12-11 11:48,FTX-6D131BC5CD,Credit,rayyan,100.00,Completed,Monthly savings
+2026-12-11 11:48,FTX-DCBE4F1E40,Credit,rayyan,100.00,Completed,Monthly savings
+2026-12-11 11:48,FTX-86B9092570,Credit,rayyan,100.00,Completed,Monthly savings
+2026-12-11 11:48,FTX-09742D2C22,Debit,umamah,1.00,Flagged,"<img src=x onerror=""window.fintrixProbe=1"">"
+2026-12-11 11:48,FTX-CD51E33ACC,Debit,umamah,10.00,Flagged,Cab
+2026-12-11 11:48,FTX-B2D1034206,Debit,umamah,10.00,Flagged,Taxi fare
+2026-12-11 11:48,FTX-77BD05BBBC,Debit,umamah,10.00,Completed,Lunch
+2026-12-11 11:48,FTX-E4D80CDBC8,Debit,rayyan,2500.00,Flagged,Laptop repair
+2026-12-11 11:48,FTX-E0E38E4FFB,Debit,umamah,1.00,Completed,Groceries
+2026-12-11 11:48,FTX-DEMO-1005,Credit,umamah,75.00,Completed,"Cafe payment, Islamabad"
+2026-12-11 11:48,FTX-DEMO-1004,Debit,rayyan,3150.00,Flagged,Large transfer held for review
+2026-12-11 11:48,FTX-DEMO-1003,Credit,rayyan,420.00,Pending,"Utility payment, Demo"
+2026-12-11 11:48,FTX-DEMO-1001,Debit,umamah,185.00,Completed,"Coffee House, Islamabad"
+
