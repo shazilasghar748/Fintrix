@@ -1,0 +1,8 @@
+POST /api/admin/wallets/4f827e3f-8412-4a05-8507-c2da74ddbfa9/freeze HTTP/1.1
+Host: 127.0.0.1:8000
+X-CSRFToken: fx2JoYB2mdAIGdSmDbmJkxkjY8VEPREo
+Referer: http://127.0.0.1:8000/
+Cookie: csrftoken=fx2JoYB2mdAIGdSmDbmJkxkjY8VEPREo; sessionid=lwh8r3oi5a7kpr78hdkqp6z4gh9f0yza
+Content-Type: application/json
+
+{"status": "ACTIVE"}

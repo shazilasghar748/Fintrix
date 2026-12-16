@@ -1,0 +1,3 @@
+GET /investigator/ HTTP/1.1
+Host: 127.0.0.1:8000
+Cookie: csrftoken=c2661PGkv9Z3AVJZF9nmoIJV464M40IL; sessionid=qb2jq3h2j1ks1wsfi1hjd7sxwhpjj3ea

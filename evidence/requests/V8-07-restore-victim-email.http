@@ -1,0 +1,6 @@
+PATCH /api/profile HTTP/1.1
+Host: 127.0.0.1:8000
+Cookie: csrftoken=9TCXl454vAaPq4JV43gUal7d9MaSJZvT; sessionid=4zmi971f5ahochq8et3wmqmfxuauy7ep
+Content-Type: application/json
+
+{"email": "shazil@fintrix.local"}

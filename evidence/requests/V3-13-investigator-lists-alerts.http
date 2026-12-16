@@ -1,0 +1,3 @@
+GET /api/alerts HTTP/1.1
+Host: 127.0.0.1:8000
+Cookie: csrftoken=T3pgCQFz779JgW6GzvxsTu0cZfnn8ab5; sessionid=p5th1j42lhm7rbj53e9q6vxsa0tehjwz

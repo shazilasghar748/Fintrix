@@ -1,0 +1,3 @@
+GET /api/transactions/search?q=FTX HTTP/1.1
+Host: 127.0.0.1:8000
+Cookie: csrftoken=ey2gyG3CIDpiqc92Sikv41OAUjuTV89h; sessionid=gj834b6zr97wc17f0bmv43lxlph52mg4

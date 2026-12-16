@@ -1,0 +1,8 @@
+POST /api/disputes HTTP/1.1
+Host: 127.0.0.1:8000
+X-CSRFToken: uZznGNdoEQQ6FXQwofVQdkwjPAoUOOJK
+Referer: http://127.0.0.1:8000/
+Cookie: csrftoken=uZznGNdoEQQ6FXQwofVQdkwjPAoUOOJK; sessionid=k0e5irfc0pxemn4u4s0jm9ansssk5le3
+Content-Type: application/json
+
+{"transaction_id": "a36fd339-e40d-4cdd-9aae-46893df9b4d9", "reason": "PoC workflow"}

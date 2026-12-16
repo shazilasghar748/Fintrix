@@ -1,0 +1,8 @@
+POST /api/transfers HTTP/1.1
+Host: 127.0.0.1:8000
+Origin: http://localhost:8001
+Referer: http://localhost:8001/
+Cookie: csrftoken=MOYoMgp8NZDnI5vKM4h2zYK2Bs4Tb5Yz; sessionid=dxi75heyoyzysxqsrlz342t8ecdt4j3r
+Content-Type: application/json
+
+{"receiver_username": "umamah", "amount_paisa": 100, "description": "Phone recharge"}

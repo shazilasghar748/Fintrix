@@ -1,0 +1,7 @@
+POST /api/disputes HTTP/1.1
+Host: 127.0.0.1:8000
+Origin: http://localhost:8001
+Cookie: csrftoken=MOYoMgp8NZDnI5vKM4h2zYK2Bs4Tb5Yz; sessionid=dxi75heyoyzysxqsrlz342t8ecdt4j3r
+Content-Type: application/json
+
+{"transaction_id": "00000000-0000-0000-0000-000000000000", "reason": "control"}

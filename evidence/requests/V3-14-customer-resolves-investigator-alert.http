@@ -1,0 +1,8 @@
+POST /api/alerts/2/resolve HTTP/1.1
+Host: 127.0.0.1:8000
+X-CSRFToken: ytlHioHMUiDIbpfcFyqb6CeLsOKUZodI
+Referer: http://127.0.0.1:8000/
+Cookie: csrftoken=ytlHioHMUiDIbpfcFyqb6CeLsOKUZodI; sessionid=sp4hg0wlpvignedkt6bqjvgr5vwlkacg
+Content-Type: application/json
+
+{}

@@ -1,0 +1,8 @@
+PATCH /api/profile HTTP/1.1
+Host: 127.0.0.1:8000
+X-CSRFToken: cdMOjAj00fzKeEayKg3kNruzTXY76ulm
+Referer: http://127.0.0.1:8000/
+Cookie: csrftoken=cdMOjAj00fzKeEayKg3kNruzTXY76ulm; sessionid=sz93765sm42lysmmj24uw966ahldazc7
+Content-Type: application/json
+
+{"role": "ADMIN"}
