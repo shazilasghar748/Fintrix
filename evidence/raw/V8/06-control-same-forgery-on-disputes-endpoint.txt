@@ -1,0 +1,27 @@
+POST /api/disputes HTTP/1.1
+Host: 127.0.0.1:8000
+Origin: http://localhost:8001
+Referer: http://localhost:8001/
+Cookie: csrftoken=xQ8Pu403sSytT70rdEbtOm26YU4N88T6; sessionid=xurfifvesa978ua0mjim4jblrjyisxtu
+Content-Type: application/json
+
+{"transaction_id": "00000000-0000-0000-0000-000000000000"}
+
+----- RESPONSE -----
+HTTP/1.1 403 Forbidden
+Date: Wed, 02 Dec 2026 19:21:15 GMT
+Server: WSGIServer/0.2 CPython/3.12.0
+Content-Type: application/json
+Vary: Origin
+Allow: POST, OPTIONS
+X-Frame-Options: DENY
+Content-Length: 108
+Access-Control-Allow-Origin: http://localhost:8001
+Access-Control-Allow-Credentials: true
+Access-Control-Allow-Headers: Content-Type, X-CSRFToken
+Access-Control-Allow-Methods: GET, POST, PATCH, OPTIONS
+X-Content-Type-Options: nosniff
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+
+{"detail":"CSRF Failed: Origin checking failed - http://localhost:8001 does not match any trusted origins."}

@@ -1,0 +1,123 @@
+GET /investigator/ HTTP/1.1
+Host: 127.0.0.1:8000
+Cookie: csrftoken=AcYIQAWM6ovSXHDyXTeEP5RFXNkzm6A2; sessionid=darblyv0k6mml7jp8c62whxgox9mludn
+
+----- RESPONSE -----
+HTTP/1.1 200 OK
+Date: Fri, 11 Dec 2026 11:48:45 GMT
+Server: WSGIServer/0.2 CPython/3.12.0
+Content-Type: text/html; charset=utf-8
+X-Frame-Options: DENY
+Vary: Cookie
+Content-Length: 8521
+X-Content-Type-Options: nosniff
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+Set-Cookie: csrftoken=AcYIQAWM6ovSXHDyXTeEP5RFXNkzm6A2; expires=Fri, 10 Dec 2027 11:48:45 GMT; Max-Age=31449600; Path=/; SameSite=Lax
+
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a2d">
+  <title>Investigator overview - FINTRIX</title>
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body class="">
+
+
+
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="/dashboard/">
+      <span class="brand-mark">F</span><span>FINTRIX</span>
+    </a>
+
+    
+    <div class="sidebar-label">INVESTIGATIONS</div>
+    <nav class="side-nav">
+      <a class="nav-item active" href="/investigator/"><span class="nav-icon">▦</span> Overview</a>
+      <a class="nav-item " href="/investigator/alerts/"><span class="nav-icon">⚑</span> Risk alerts</a>
+      <a class="nav-item " href="/investigator/customers/"><span class="nav-icon">◉</span> Customers</a>
+      <a class="nav-item " href="/investigator/disputes/"><span class="nav-icon">⇄</span> Disputes</a>
+      <a class="nav-item " href="/investigator/documents/"><span class="nav-icon">▤</span> Documents</a>
+      <a class="nav-item " href="/investigator/reports/"><span class="nav-icon">✎</span> Reports</a>
+    </nav>
+
+    
+
+    <div class="sidebar-bottom">
+      <div class="secure-note">
+        <span class="secure-dot"></span>
+        <div><strong>Account security</strong><small>Signed in</small></div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main-column">
+    <header class="topbar">
+      <div class="mobile-brand">FINTRIX</div>
+      <div class="topbar-right">
+        <div class="user-chip">
+          <span class="avatar">A</span>
+          <span class="user-chip-name">Areeba Khan</span>
+          <span class="role-tag">Investigator</span>
+        </div>
+        <form method="post" action="/logout/">
+          <input type="hidden" name="csrfmiddlewaretoken" value="zhgA5Eia2RcSPFw0bf0Gqrd4ZgsULLexZj48L44MY5xACcZoYY4a5mUzMTCjXHEp">
+          <button class="logout-button" type="submit">Sign out</button>
+        </form>
+      </div>
+    </header>
+    <main class="page-content">
+
+
+
+
+
+
+<div class="welcome-row">
+  <div>
+    <div class="eyebrow">INVESTIGATIONS</div>
+    <h1>Overview</h1>
+    <p>Open work across risk alerts, disputes and documents, with the latest transfers for review.</p>
+  </div>
+  <a class="button button-primary" href="/investigator/reports/">New report</a>
+</div>
+
+<div class="ops-metrics">
+  <a class="ops-metric" href="/investigator/alerts/"><small>OPEN ALERTS</small><strong>5</strong><span>2 high severity</span></a>
+  <a class="ops-metric" href="/investigator/disputes/"><small>OPEN DISPUTES</small><strong>4</strong><span>Awaiting a recommendation or decision</span></a>
+  <a class="ops-metric" href="/investigator/documents/"><small>PENDING DOCUMENTS</small><strong>1</strong><span>Awaiting review</span></a>
+</div>
+
+<section class="content-panel">
+  <div class="section-heading">
+    <div><div class="eyebrow">TRANSFER REVIEW</div><h2>Latest transfers</h2><p>Transfer notes are shown as entered by the customer.</p></div>
+    <span class="subtle-count">12 shown</span>
+  </div>
+  <div class="table-wrap">
+    <table class="fin-table">
+      <thead><tr><th>DATE</th><th>REFERENCE</th><th>FROM</th><th>TO</th><th>AMOUNT</th><th>STATUS</th><th>NOTE</th></tr></thead>
+      <tbody>
+      
+        <tr>
+          <td class="date-cell">11 Dec 2026, 16:48</td>
+          <td class="reference-cell">FTX-09742D2C22</td>
+          <td>Shazil Asghar</td>
+          <td>Umamah Syed</td>
+          <td class="amount-cell">PKR 1.00</td>
+          <td><span class="status-pill status-flagged">Flagged</span></td>
+          
+          <td class="detail-cell">&lt;img src=x onerror=&quot;window.fintrixProbe=1&quot;&gt;</td>
+        </tr>
+      
+        <tr>
+          <td class="date-cell">11 Dec 2026, 16:48</td>
+          <td class="reference-cell">FTX-CD51E33ACC</td>
+          <td>Shazil Asghar</td>
+          <td>Umamah Syed</td>
+          <td class="amount-cell">PKR 10.00</td>
+          

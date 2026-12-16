@@ -1,0 +1,7 @@
+POST /api/transfers HTTP/1.1
+Host: 127.0.0.1:8000
+Origin: http://localhost:8001
+Cookie: csrftoken=UXgygxvTzYlk32BsN1SRlgr8ZldhraeA; sessionid=ood07h77db3t9ogjz4mv76i9pnm0rlcp
+Content-Type: application/json
+
+{"receiver_username": "umamah", "amount_paisa": 100, "description": "Utility bill"}

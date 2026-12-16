@@ -1,0 +1,23 @@
+PATCH /api/profile HTTP/1.1
+Host: 127.0.0.1:8000
+Origin: http://localhost:8001
+Referer: http://localhost:8001/
+Cookie: csrftoken=9ytEwWXPmfACGkaCleJvnKl1zLr9VsRx; sessionid=d5wlb995p2ycq671xx60vwthfwrwlepb
+Content-Type: application/json
+
+{"email": "recovery@attacker.example"}
+
+----- RESPONSE -----
+HTTP/1.1 403 Forbidden
+Date: Fri, 11 Dec 2026 11:48:47 GMT
+Server: WSGIServer/0.2 CPython/3.12.0
+Content-Type: application/json
+Vary: Origin
+Allow: POST, PATCH, OPTIONS
+X-Frame-Options: DENY
+Content-Length: 108
+X-Content-Type-Options: nosniff
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+
+{"detail":"CSRF Failed: Origin checking failed - http://localhost:8001 does not match any trusted origins."}

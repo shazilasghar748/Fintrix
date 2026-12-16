@@ -1,0 +1,21 @@
+PATCH /api/profile HTTP/1.1
+Host: 127.0.0.1:8000
+Cookie: csrftoken=9ytEwWXPmfACGkaCleJvnKl1zLr9VsRx; sessionid=d5wlb995p2ycq671xx60vwthfwrwlepb
+Content-Type: application/json
+
+{"email": "shazil@fintrix.local"}
+
+----- RESPONSE -----
+HTTP/1.1 403 Forbidden
+Date: Fri, 11 Dec 2026 11:48:47 GMT
+Server: WSGIServer/0.2 CPython/3.12.0
+Content-Type: application/json
+Vary: Accept, Cookie
+Allow: POST, PATCH, OPTIONS
+X-Frame-Options: DENY
+Content-Length: 45
+X-Content-Type-Options: nosniff
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+
+{"detail":"CSRF Failed: CSRF token missing."}

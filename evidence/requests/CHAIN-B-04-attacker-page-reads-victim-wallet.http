@@ -1,0 +1,4 @@
+GET /api/wallets/me HTTP/1.1
+Host: 127.0.0.1:8000
+Origin: http://localhost:8001
+Cookie: csrftoken=sKO2XmIPc2vLUReOkQ7yc5eUrFVKV2n4; sessionid=5ryx3wa4qo8m69yto4tm59xlpaqguurm

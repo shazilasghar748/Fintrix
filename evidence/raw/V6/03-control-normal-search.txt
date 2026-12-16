@@ -1,0 +1,18 @@
+GET /api/transactions/search?q=FTX HTTP/1.1
+Host: 127.0.0.1:8000
+Cookie: csrftoken=ovTYP76IUZrFpldeGxzVWol8z6ISvY9I; sessionid=cesfgjv74qkn6rgd4i7yharhxp3dmtxk
+
+----- RESPONSE -----
+HTTP/1.1 200 OK
+Date: Fri, 11 Dec 2026 11:48:42 GMT
+Server: WSGIServer/0.2 CPython/3.12.0
+Content-Type: application/json
+Vary: Accept, Cookie
+Allow: GET, HEAD, OPTIONS
+X-Frame-Options: DENY
+Content-Length: 1734
+X-Content-Type-Options: nosniff
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+
+{"count":9,"results":[{"id":"7c004213-0261-46e4-b63c-8d166a2dac16","reference":"FTX-CD51E33ACC","description":"Cab","amount_paisa":1000,"status":"FLAGGED","created_at":"2026-12-11T11:48:36.129147Z"},{"id":"4f5e5c57-dc49-49d2-b154-afb00d7847fe","reference":"FTX-B2D1034206","description":"Taxi fare","amount_paisa":1000,"status":"FLAGGED","created_at":"2026-12-11T11:48:34.699190Z"},{"id":"39afb1c7-ff8e-419b-a65e-776b77a6ad2a","reference":"FTX-77BD05BBBC","description":"Lunch","amount_paisa":1000,"status":"COMPLETED","created_at":"2026-12-11T11:48:33.548356Z"},{"id":"276acb74-25a9-4db1-b04e-fc307296802e","reference":"FTX-E4D80CDBC8","description":"Laptop repair","amount_paisa":250000,"status":"FLAGGED","created_at":"2026-12-11T11:48:30.378736Z"},{"id":"20598c24-576c-441b-9bec-e84a2347415b","reference":"FTX-E0E38E4FFB","description":"Groceries","amount_paisa":100,"status":"COMPLETED","created_at":"2026-12-11T11:48:24.244338Z"},{"id":"1c3e82e8-48b5-411c-87fc-5edd45f0df8e","reference":"FTX-DEMO-1005","description":"Cafe payment, Islamabad","amount_paisa":7500,"status":"COMPLETED","created_at":"2026-12-11T11:48:05.802476Z"},{"id":"ba4713cb-0142-41af-b6ea-d61b3c021be4","reference":"FTX-DEMO-1004","description":"Large transfer held for review","amount_paisa":315000,"status":"FLAGGED","created_at":"2026-12-11T11:48:05.800704Z"},{"id":"bd4d9b3f-5ead-4d20-8827-348b18c0cb01","reference":"FTX-DEMO-1003","description":"Utility payment, Demo","amount_paisa":42000,"status":"PENDING","created_at":"2026-12-11T11:48:05.799702Z"},{"id":"d9553f5d-4061-4928-a519-abffc836cc44","reference":"FTX-DEMO-1001","description":"Coffee House, Islamabad","amount_paisa":18500,"status":"COMPLETED","created_at":"2026-12-11T11:48:05.796176Z"}]}

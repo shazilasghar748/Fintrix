@@ -1,0 +1,5 @@
+POST /api/auth/logout HTTP/1.1
+Host: 127.0.0.1:8000
+X-CSRFToken: ughWUKe7YD7qRsXCMmsg5Hn2iFZGRhd2
+Referer: http://127.0.0.1:8000/
+Cookie: csrftoken=ughWUKe7YD7qRsXCMmsg5Hn2iFZGRhd2
