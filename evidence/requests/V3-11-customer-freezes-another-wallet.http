@@ -1,0 +1,8 @@
+POST /api/admin/wallets/aa25d52e-28e3-48b9-9873-b59479678f1b/freeze HTTP/1.1
+Host: 127.0.0.1:8000
+X-CSRFToken: 1iQtfWsAFSFNO17pvuruUNWJGPuzRCBU
+Referer: http://127.0.0.1:8000/
+Cookie: csrftoken=1iQtfWsAFSFNO17pvuruUNWJGPuzRCBU; sessionid=jmezprjtwvje37ff3rodutjha7u8fze7
+Content-Type: application/json
+
+{"status": "FROZEN"}

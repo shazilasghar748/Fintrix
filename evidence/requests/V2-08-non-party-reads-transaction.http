@@ -1,0 +1,3 @@
+GET /api/transactions/20598c24-576c-441b-9bec-e84a2347415b HTTP/1.1
+Host: 127.0.0.1:8000
+Cookie: csrftoken=QjwJETlSjOteQSA4r5nioNK7aSzL2u3v; sessionid=6yvvncz0d5dy0wf85p9hvaj64u4l71wa

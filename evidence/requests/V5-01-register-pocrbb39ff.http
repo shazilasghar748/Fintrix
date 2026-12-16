@@ -1,0 +1,5 @@
+POST /api/auth/register HTTP/1.1
+Host: 127.0.0.1:8000
+Content-Type: application/json
+
+{"username": "pocrbb39ff", "email": "pocrbb39ff@fintrix.example", "display_name": "pocrbb39ff", "password": "PocPassphrase!2026"}

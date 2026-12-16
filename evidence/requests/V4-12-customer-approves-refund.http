@@ -1,0 +1,5 @@
+POST /api/disputes/3/approve HTTP/1.1
+Host: 127.0.0.1:8000
+X-CSRFToken: 7oQWMeEnJvPM7HjyL33rGkzvOjyLzIBk
+Referer: http://127.0.0.1:8000/
+Cookie: csrftoken=7oQWMeEnJvPM7HjyL33rGkzvOjyLzIBk; sessionid=olsxnlm1sjlzadx4ya7qi0i0gqs52u5g

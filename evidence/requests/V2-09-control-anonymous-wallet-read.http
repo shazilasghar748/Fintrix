@@ -1,0 +1,2 @@
+GET /api/wallets/aa25d52e-28e3-48b9-9873-b59479678f1b HTTP/1.1
+Host: 127.0.0.1:8000

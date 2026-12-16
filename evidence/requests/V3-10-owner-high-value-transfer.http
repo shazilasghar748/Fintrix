@@ -1,0 +1,8 @@
+POST /api/transfers HTTP/1.1
+Host: 127.0.0.1:8000
+X-CSRFToken: XErSehPSqcf3BaWTpV8IB6VNqUqqIfhX
+Referer: http://127.0.0.1:8000/
+Cookie: csrftoken=XErSehPSqcf3BaWTpV8IB6VNqUqqIfhX; sessionid=cb9qtnq69w42ujd3kxwxq3mfpdmx7v2r
+Content-Type: application/json
+
+{"receiver_username": "rayyan", "amount_paisa": 250000, "description": "V3 high-value transfer"}

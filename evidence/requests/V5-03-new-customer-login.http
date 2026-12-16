@@ -1,0 +1,7 @@
+POST /login/ HTTP/1.1
+Host: 127.0.0.1:8000
+Referer: http://127.0.0.1:8000/login/
+Cookie: csrftoken=yFS9sLQTVIeb3Cd9wOZ3XeUyWJZhxJVi; sessionid=ic9h8neacniii4pf9tw0npk848vlwyf8
+Content-Type: application/x-www-form-urlencoded
+
+username=pocr9daa48&password=PocPassphrase%212026&csrfmiddlewaretoken=yFS9sLQTVIeb3Cd9wOZ3XeUyWJZhxJVi
