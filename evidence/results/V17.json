@@ -1,0 +1,61 @@
+{
+  "id": "V17",
+  "title": "Insufficient logging of investigator customer lookups",
+  "reproduced": true,
+  "summary": "The customer lookup shows personal details and balances, but the search is not written to the audit log. An investigator's access to customer data leaves no trace.",
+  "checks": [
+    {
+      "check": "control: the investigator's sign-in is written to the audit log",
+      "passed": true,
+      "evidence": "12 sign-in event(s) for areeba"
+    },
+    {
+      "check": "the lookup returns the customer's personal details",
+      "passed": true,
+      "evidence": "status 200"
+    },
+    {
+      "check": "the lookup leaves no audit entry",
+      "passed": true,
+      "evidence": "0 new audit event(s)"
+    }
+  ],
+  "exchanges": [
+    {
+      "step": "01-get-login-page-areeba",
+      "request": "GET /login/",
+      "status": 200,
+      "location": "",
+      "set_cookie": "csrftoken=I1axiJKxBhedUNaFBV5WhAU8ut6BXrEq; expires=Fri, 03 Dec 2027 18:21:04 GMT; Max-Age=31449600; Path=/; SameSite=Lax"
+    },
+    {
+      "step": "02-login-investigator-areeba",
+      "request": "POST /login/",
+      "status": 302,
+      "location": "/dashboard/",
+      "set_cookie": "sessionid=viz2t0mm6d8zodbb41kagqksm415p3xm; expires=Fri, 18 Dec 2026 18:21:05 GMT; HttpOnly; Max-Age=1209600; Path=/; SameSite=Lax"
+    },
+    {
+      "step": "03-investigator-reads-audit-before",
+      "request": "GET /api/audit",
+      "status": 200,
+      "location": "",
+      "set_cookie": ""
+    },
+    {
+      "step": "04-investigator-searches-customer-shazil",
+      "request": "GET /investigator/customers/?q=shazil",
+      "status": 200,
+      "location": "",
+      "set_cookie": "csrftoken=I1axiJKxBhedUNaFBV5WhAU8ut6BXrEq; expires=Fri, 03 Dec 2027 18:21:05 GMT; Max-Age=31449600; Path=/; SameSite=Lax"
+    },
+    {
+      "step": "05-investigator-reads-audit-after",
+      "request": "GET /api/audit",
+      "status": 200,
+      "location": "",
+      "set_cookie": ""
+    }
+  ],
+  "generated_at": "2026-12-04T18:21:05+00:00"
+}

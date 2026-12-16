@@ -1,0 +1,106 @@
+{
+  "id": "V16",
+  "title": "Unvalidated risk configuration: fraud rules can be switched off",
+  "reproduced": true,
+  "summary": "The risk-limit endpoint stores any value an administrator sends. One edit can raise the high-value limit so high that the rule never fires, and a negative value is accepted.",
+  "checks": [
+    {
+      "check": "the administrator reads the current thresholds",
+      "passed": true,
+      "evidence": "status 200"
+    },
+    {
+      "check": "control: a PKR 3,000 transfer is flagged under the default limits",
+      "passed": true,
+      "evidence": "status FLAGGED"
+    },
+    {
+      "check": "the change is accepted with no range check and no second approver",
+      "passed": true,
+      "evidence": "status 200"
+    },
+    {
+      "check": "a negative threshold is accepted",
+      "passed": true,
+      "evidence": "status 200"
+    },
+    {
+      "check": "the same PKR 3,000 transfer is no longer flagged",
+      "passed": true,
+      "evidence": "status COMPLETED"
+    }
+  ],
+  "exchanges": [
+    {
+      "step": "01-get-login-page-hamza",
+      "request": "GET /login/",
+      "status": 200,
+      "location": "",
+      "set_cookie": "csrftoken=DoAYFIgq0d5gwZ8TJSfuBXjDWteSoa3n; expires=Fri, 03 Dec 2027 18:21:01 GMT; Max-Age=31449600; Path=/; SameSite=Lax"
+    },
+    {
+      "step": "02-login-admin-hamza",
+      "request": "POST /login/",
+      "status": 302,
+      "location": "/dashboard/",
+      "set_cookie": "sessionid=rh40edpmadvmoa41j2r1sel87lqkp7vs; expires=Fri, 18 Dec 2026 18:21:01 GMT; HttpOnly; Max-Age=1209600; Path=/; SameSite=Lax"
+    },
+    {
+      "step": "03-get-login-page-shazil",
+      "request": "GET /login/",
+      "status": 200,
+      "location": "",
+      "set_cookie": "csrftoken=SnZVENpj9sOhGdo2n5AVVUw4gjYV8qhZ; expires=Fri, 03 Dec 2027 18:21:01 GMT; Max-Age=31449600; Path=/; SameSite=Lax"
+    },
+    {
+      "step": "04-login-sender-shazil",
+      "request": "POST /login/",
+      "status": 302,
+      "location": "/dashboard/",
+      "set_cookie": "sessionid=r4g8kowkxib11sywysdspab5oo0aztxh; expires=Fri, 18 Dec 2026 18:21:02 GMT; HttpOnly; Max-Age=1209600; Path=/; SameSite=Lax"
+    },
+    {
+      "step": "05-admin-reads-limits",
+      "request": "GET /api/admin/limits",
+      "status": 200,
+      "location": "",
+      "set_cookie": ""
+    },
+    {
+      "step": "06-control-large-transfer",
+      "request": "POST /api/transfers",
+      "status": 201,
+      "location": "",
+      "set_cookie": ""
+    },
+    {
+      "step": "07-admin-raises-high-value-limit",
+      "request": "PATCH /api/admin/limits",
+      "status": 200,
+      "location": "",
+      "set_cookie": ""
+    },
+    {
+      "step": "08-admin-sets-negative-threshold",
+      "request": "PATCH /api/admin/limits",
+      "status": 200,
+      "location": "",
+      "set_cookie": ""
+    },
+    {
+      "step": "09-large-transfer-after-change",
+      "request": "POST /api/transfers",
+      "status": 201,
+      "location": "",
+      "set_cookie": ""
+    },
+    {
+      "step": "10-admin-restores-default-limits",
+      "request": "PATCH /api/admin/limits",
+      "status": 200,
+      "location": "",
+      "set_cookie": ""
+    }
+  ],
+  "generated_at": "2026-12-04T18:21:04+00:00"
+}

@@ -1,0 +1,75 @@
+{
+  "id": "CHAIN-B",
+  "title": "Chain B: permissive CORS read plus CSRF forged profile change",
+  "reproduced": true,
+  "summary": "A page on a same-site origin reads the signed-in customer's wallet through the permissive CORS policy, then changes the customer's contact email with a request the endpoint accepts without a CSRF token.",
+  "checks": [
+    {
+      "check": "step 1: the foreign page reads the victim's wallet with credentials",
+      "passed": true,
+      "evidence": "ACAO http://localhost:8001, ACAC true, balance -2551050"
+    },
+    {
+      "check": "step 2: forged profile change is accepted",
+      "passed": true,
+      "evidence": "status 200"
+    },
+    {
+      "check": "step 3: the victim's contact email now points to the attacker",
+      "passed": true,
+      "evidence": "before 'shazil@fintrix.local', after 'recovery@attacker.example'"
+    }
+  ],
+  "exchanges": [
+    {
+      "step": "01-get-login-page-shazil",
+      "request": "GET /login/",
+      "status": 200,
+      "location": "",
+      "set_cookie": "csrftoken=18M1loG9s0rPIMYEmrnnG0548xbpQlzy; expires=Fri, 03 Dec 2027 18:21:10 GMT; Max-Age=31449600; Path=/; SameSite=Lax"
+    },
+    {
+      "step": "02-login-victim-shazil",
+      "request": "POST /login/",
+      "status": 302,
+      "location": "/dashboard/",
+      "set_cookie": "sessionid=gd8p06ppie8stpwkl4f9uai0ryws3i6w; expires=Fri, 18 Dec 2026 18:21:11 GMT; HttpOnly; Max-Age=1209600; Path=/; SameSite=Lax"
+    },
+    {
+      "step": "03-victim-profile-before",
+      "request": "GET /api/auth/me",
+      "status": 200,
+      "location": "",
+      "set_cookie": ""
+    },
+    {
+      "step": "04-attacker-page-reads-victim-wallet",
+      "request": "GET /api/wallets/me",
+      "status": 200,
+      "location": "",
+      "set_cookie": ""
+    },
+    {
+      "step": "05-attacker-page-forges-profile-change",
+      "request": "PATCH /api/profile",
+      "status": 200,
+      "location": "",
+      "set_cookie": ""
+    },
+    {
+      "step": "06-victim-profile-after",
+      "request": "GET /api/auth/me",
+      "status": 200,
+      "location": "",
+      "set_cookie": ""
+    },
+    {
+      "step": "07-restore-victim-email",
+      "request": "PATCH /api/profile",
+      "status": 200,
+      "location": "",
+      "set_cookie": ""
+    }
+  ],
+  "generated_at": "2026-12-04T18:21:11+00:00"
+}

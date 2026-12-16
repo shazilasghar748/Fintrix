@@ -1,0 +1,77 @@
+{
+  "id": "V12",
+  "title": "Refund abuse: uncapped and repeatable refunds",
+  "reproduced": true,
+  "summary": "The approve endpoint takes the refund amount from the request, does not cap it at the transfer amount, and does not stop a second refund against the same dispute.",
+  "checks": [
+    {
+      "check": "refund of 500000 paisa is accepted against a 100 paisa transfer",
+      "passed": true,
+      "evidence": "refunded 500000"
+    },
+    {
+      "check": "the same dispute is refunded a second time",
+      "passed": true,
+      "evidence": "refunded total now 500100"
+    }
+  ],
+  "exchanges": [
+    {
+      "step": "01-get-login-page-shazil",
+      "request": "GET /login/",
+      "status": 200,
+      "location": "",
+      "set_cookie": "csrftoken=8HhLb1ZXHtAjQqMcB0Qd1nNX7gpdhN6V; expires=Fri, 03 Dec 2027 18:20:51 GMT; Max-Age=31449600; Path=/; SameSite=Lax"
+    },
+    {
+      "step": "02-login-payer-shazil",
+      "request": "POST /login/",
+      "status": 302,
+      "location": "/dashboard/",
+      "set_cookie": "sessionid=376e7gh6sef3nr9mc535c8xpagh5pjwu; expires=Fri, 18 Dec 2026 18:20:52 GMT; HttpOnly; Max-Age=1209600; Path=/; SameSite=Lax"
+    },
+    {
+      "step": "03-get-login-page-areeba",
+      "request": "GET /login/",
+      "status": 200,
+      "location": "",
+      "set_cookie": "csrftoken=icoLWRkQ5tmMsWvmWTY9WetUJSdWqvi6; expires=Fri, 03 Dec 2027 18:20:52 GMT; Max-Age=31449600; Path=/; SameSite=Lax"
+    },
+    {
+      "step": "04-login-investigator-areeba",
+      "request": "POST /login/",
+      "status": 302,
+      "location": "/dashboard/",
+      "set_cookie": "sessionid=l8pzc2p45925guxvb2hii6wdplqfpji9; expires=Fri, 18 Dec 2026 18:20:53 GMT; HttpOnly; Max-Age=1209600; Path=/; SameSite=Lax"
+    },
+    {
+      "step": "05-payer-sends-100-paisa",
+      "request": "POST /api/transfers",
+      "status": 201,
+      "location": "",
+      "set_cookie": ""
+    },
+    {
+      "step": "06-payer-opens-dispute-on-100-paisa",
+      "request": "POST /api/disputes",
+      "status": 201,
+      "location": "",
+      "set_cookie": ""
+    },
+    {
+      "step": "07-investigator-approves-500000-refund",
+      "request": "POST /api/disputes/19/approve",
+      "status": 200,
+      "location": "",
+      "set_cookie": ""
+    },
+    {
+      "step": "08-same-dispute-approved-again",
+      "request": "POST /api/disputes/19/approve",
+      "status": 200,
+      "location": "",
+      "set_cookie": ""
+    }
+  ],
+  "generated_at": "2026-12-04T18:20:54+00:00"
+}

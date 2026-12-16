@@ -1,0 +1,54 @@
+{
+  "id": "V18",
+  "title": "Clickjacking: Send money page can be framed",
+  "reproduced": true,
+  "summary": "The Send money page is marked xframe_options_exempt, so no X-Frame-Options header is sent and a hostile page can overlay the transfer form in an iframe to trick a customer's click.",
+  "checks": [
+    {
+      "check": "Send money page loads for the customer",
+      "passed": true,
+      "evidence": "status 200"
+    },
+    {
+      "check": "Send money page sends no X-Frame-Options header (may be framed by any site)",
+      "passed": true,
+      "evidence": "X-Frame-Options=None"
+    },
+    {
+      "check": "control: other pages send X-Frame-Options: DENY",
+      "passed": true,
+      "evidence": "X-Frame-Options=DENY"
+    }
+  ],
+  "exchanges": [
+    {
+      "step": "01-get-login-page-shazil",
+      "request": "GET /login/",
+      "status": 200,
+      "location": "",
+      "set_cookie": "csrftoken=8Y1ZnAHAhrS4Kqtw4jegbXRW1zZeY4oH; expires=Fri, 03 Dec 2027 18:21:05 GMT; Max-Age=31449600; Path=/; SameSite=Lax"
+    },
+    {
+      "step": "02-login-customer-shazil",
+      "request": "POST /login/",
+      "status": 302,
+      "location": "/dashboard/",
+      "set_cookie": "sessionid=02hoxak982adq89tta1aql446xilmy52; expires=Fri, 18 Dec 2026 18:21:06 GMT; HttpOnly; Max-Age=1209600; Path=/; SameSite=Lax"
+    },
+    {
+      "step": "03-customer-opens-send-money-page",
+      "request": "GET /transfers/",
+      "status": 200,
+      "location": "",
+      "set_cookie": "csrftoken=8Y1ZnAHAhrS4Kqtw4jegbXRW1zZeY4oH; expires=Fri, 03 Dec 2027 18:21:06 GMT; Max-Age=31449600; Path=/; SameSite=Lax"
+    },
+    {
+      "step": "04-control-dashboard-frame-policy",
+      "request": "GET /dashboard/",
+      "status": 200,
+      "location": "",
+      "set_cookie": "csrftoken=8Y1ZnAHAhrS4Kqtw4jegbXRW1zZeY4oH; expires=Fri, 03 Dec 2027 18:21:06 GMT; Max-Age=31449600; Path=/; SameSite=Lax"
+    }
+  ],
+  "generated_at": "2026-12-04T18:21:06+00:00"
+}

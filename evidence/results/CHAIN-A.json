@@ -1,0 +1,113 @@
+{
+  "id": "CHAIN-A",
+  "title": "Chain A: stored XSS to an inflated refund approval",
+  "reproduced": true,
+  "summary": "A customer's transfer note carries a script that the investigator page executes. The script approves an inflated refund with the investigator's session.",
+  "checks": [
+    {
+      "check": "step 1: attacker opens a dispute on a 100 paisa transfer",
+      "passed": true,
+      "evidence": "dispute 21"
+    },
+    {
+      "check": "step 2: transfer with the script in its note is accepted",
+      "passed": true,
+      "evidence": "status 201, note length 225"
+    },
+    {
+      "check": "step 3: the script is rendered into the investigator page unescaped",
+      "passed": true,
+      "evidence": "status 200"
+    },
+    {
+      "check": "step 4: approval from the injected request succeeds with the inflated amount",
+      "passed": true,
+      "evidence": "status 200, refunded 500000"
+    },
+    {
+      "check": "step 5: the attacker's wallet is credited 500000 paisa for a 100 paisa transfer",
+      "passed": true,
+      "evidence": "change 500000 paisa"
+    }
+  ],
+  "exchanges": [
+    {
+      "step": "01-get-login-page-rayyan",
+      "request": "GET /login/",
+      "status": 200,
+      "location": "",
+      "set_cookie": "csrftoken=E3oPQJYgsDGrRt6C6pGr5EDddm33baUa; expires=Fri, 03 Dec 2027 18:21:06 GMT; Max-Age=31449600; Path=/; SameSite=Lax"
+    },
+    {
+      "step": "02-login-attacker-rayyan",
+      "request": "POST /login/",
+      "status": 302,
+      "location": "/dashboard/",
+      "set_cookie": "sessionid=zj9jm3ny43yz64b5w8d9afm5hm5nwn6y; expires=Fri, 18 Dec 2026 18:21:07 GMT; HttpOnly; Max-Age=1209600; Path=/; SameSite=Lax"
+    },
+    {
+      "step": "03-get-login-page-areeba",
+      "request": "GET /login/",
+      "status": 200,
+      "location": "",
+      "set_cookie": "csrftoken=MtUMbe6GDK2rt8fZgR140kZOfW2w5MNZ; expires=Fri, 03 Dec 2027 18:21:07 GMT; Max-Age=31449600; Path=/; SameSite=Lax"
+    },
+    {
+      "step": "04-login-investigator-areeba",
+      "request": "POST /login/",
+      "status": 302,
+      "location": "/dashboard/",
+      "set_cookie": "sessionid=zsyxs6xdcrvyzvwpds0tlibumd162cgy; expires=Fri, 18 Dec 2026 18:21:08 GMT; HttpOnly; Max-Age=1209600; Path=/; SameSite=Lax"
+    },
+    {
+      "step": "05-attacker-base-transfer",
+      "request": "POST /api/transfers",
+      "status": 201,
+      "location": "",
+      "set_cookie": ""
+    },
+    {
+      "step": "06-attacker-opens-dispute",
+      "request": "POST /api/disputes",
+      "status": 201,
+      "location": "",
+      "set_cookie": ""
+    },
+    {
+      "step": "07-attacker-transfer-with-script-note",
+      "request": "POST /api/transfers",
+      "status": 201,
+      "location": "",
+      "set_cookie": ""
+    },
+    {
+      "step": "08-investigator-opens-review-page",
+      "request": "GET /investigator/",
+      "status": 200,
+      "location": "",
+      "set_cookie": "csrftoken=MtUMbe6GDK2rt8fZgR140kZOfW2w5MNZ; expires=Fri, 03 Dec 2027 18:21:10 GMT; Max-Age=31449600; Path=/; SameSite=Lax"
+    },
+    {
+      "step": "09-attacker-balance-before-approval",
+      "request": "GET /api/wallets/me",
+      "status": 200,
+      "location": "",
+      "set_cookie": ""
+    },
+    {
+      "step": "10-injected-script-approves-refund",
+      "request": "POST /api/disputes/21/approve",
+      "status": 200,
+      "location": "",
+      "set_cookie": ""
+    },
+    {
+      "step": "11-attacker-balance-after-approval",
+      "request": "GET /api/wallets/me",
+      "status": 200,
+      "location": "",
+      "set_cookie": ""
+    }
+  ],
+  "generated_at": "2026-12-04T18:21:10+00:00"
+}

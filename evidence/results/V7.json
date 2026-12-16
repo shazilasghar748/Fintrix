@@ -1,0 +1,63 @@
+{
+  "id": "V7",
+  "title": "Stored XSS in the investigator dashboard",
+  "reproduced": true,
+  "summary": "The investigator dashboard marks the transfer note as safe HTML. A customer's note is stored and executed in the browser of any investigator who opens the page.",
+  "checks": [
+    {
+      "check": "transfer with an HTML note is accepted",
+      "passed": true,
+      "evidence": "status 201"
+    },
+    {
+      "check": "note is rendered into the investigator page as raw, executable HTML",
+      "passed": true,
+      "evidence": "status 200"
+    }
+  ],
+  "exchanges": [
+    {
+      "step": "01-get-login-page-shazil",
+      "request": "GET /login/",
+      "status": 200,
+      "location": "",
+      "set_cookie": "csrftoken=j3Xa6oG9nBOxOjKQ62TkkwRYqoRll2gl; expires=Fri, 03 Dec 2027 18:20:40 GMT; Max-Age=31449600; Path=/; SameSite=Lax"
+    },
+    {
+      "step": "02-sender-login",
+      "request": "POST /login/",
+      "status": 302,
+      "location": "/dashboard/",
+      "set_cookie": "sessionid=wyikv6h436kdqc5zhl2dn9a7l1wul0e6; expires=Fri, 18 Dec 2026 18:20:41 GMT; HttpOnly; Max-Age=1209600; Path=/; SameSite=Lax"
+    },
+    {
+      "step": "03-sender-transfer-with-html-note",
+      "request": "POST /api/transfers",
+      "status": 201,
+      "location": "",
+      "set_cookie": ""
+    },
+    {
+      "step": "04-get-login-page-areeba",
+      "request": "GET /login/",
+      "status": 200,
+      "location": "",
+      "set_cookie": "csrftoken=c2661PGkv9Z3AVJZF9nmoIJV464M40IL; expires=Fri, 03 Dec 2027 18:20:42 GMT; Max-Age=31449600; Path=/; SameSite=Lax"
+    },
+    {
+      "step": "05-investigator-login",
+      "request": "POST /login/",
+      "status": 302,
+      "location": "/dashboard/",
+      "set_cookie": "sessionid=qb2jq3h2j1ks1wsfi1hjd7sxwhpjj3ea; expires=Fri, 18 Dec 2026 18:20:43 GMT; HttpOnly; Max-Age=1209600; Path=/; SameSite=Lax"
+    },
+    {
+      "step": "06-investigator-opens-dashboard",
+      "request": "GET /investigator/",
+      "status": 200,
+      "location": "",
+      "set_cookie": "csrftoken=c2661PGkv9Z3AVJZF9nmoIJV464M40IL; expires=Fri, 03 Dec 2027 18:20:43 GMT; Max-Age=31449600; Path=/; SameSite=Lax"
+    }
+  ],
+  "generated_at": "2026-12-04T18:20:43+00:00"
+}

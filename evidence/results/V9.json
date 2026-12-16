@@ -1,0 +1,71 @@
+{
+  "id": "V9",
+  "title": "Permissive CORS: any origin reflected with credentials",
+  "reproduced": true,
+  "summary": "The CORS middleware echoes whatever Origin it receives and sets Allow-Credentials. A foreign page can read authenticated API responses from a victim's browser.",
+  "checks": [
+    {
+      "check": "response reflects the foreign origin",
+      "passed": true,
+      "evidence": "ACAO https://attacker.example"
+    },
+    {
+      "check": "response allows credentials",
+      "passed": true,
+      "evidence": "ACAC true"
+    },
+    {
+      "check": "the victim's wallet data is readable by the foreign origin",
+      "passed": true,
+      "evidence": "status 200"
+    },
+    {
+      "check": "preflight is answered for the foreign origin (204)",
+      "passed": true,
+      "evidence": "status 204"
+    },
+    {
+      "check": "control: a request without an Origin header gets no CORS headers",
+      "passed": true,
+      "evidence": "status 200"
+    }
+  ],
+  "exchanges": [
+    {
+      "step": "01-get-login-page-shazil",
+      "request": "GET /login/",
+      "status": 200,
+      "location": "",
+      "set_cookie": "csrftoken=bqqr7IYkgfUgSVtY72uffOFYRFl7BS87; expires=Fri, 03 Dec 2027 18:20:44 GMT; Max-Age=31449600; Path=/; SameSite=Lax"
+    },
+    {
+      "step": "02-victim-login",
+      "request": "POST /login/",
+      "status": 302,
+      "location": "/dashboard/",
+      "set_cookie": "sessionid=7onqvzofg9vn2z658fhdtgxytixsqdtx; expires=Fri, 18 Dec 2026 18:20:45 GMT; HttpOnly; Max-Age=1209600; Path=/; SameSite=Lax"
+    },
+    {
+      "step": "03-cross-origin-credentialed-read",
+      "request": "GET /api/wallets/me",
+      "status": 200,
+      "location": "",
+      "set_cookie": ""
+    },
+    {
+      "step": "04-preflight-from-foreign-origin",
+      "request": "OPTIONS /api/transfers",
+      "status": 204,
+      "location": "",
+      "set_cookie": ""
+    },
+    {
+      "step": "05-control-same-request-without-origin",
+      "request": "GET /api/wallets/me",
+      "status": 200,
+      "location": "",
+      "set_cookie": ""
+    }
+  ],
+  "generated_at": "2026-12-04T18:20:45+00:00"
+}

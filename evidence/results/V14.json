@@ -1,0 +1,59 @@
+{
+  "id": "V14",
+  "title": "CSV formula injection in the statement export",
+  "reproduced": true,
+  "summary": "The statement export writes transaction descriptions without escaping. A description that starts with = is saved as a formula and runs when the statement is opened in a spreadsheet.",
+  "checks": [
+    {
+      "check": "a transfer whose description starts with = is accepted",
+      "passed": true,
+      "evidence": "status 201"
+    },
+    {
+      "check": "the statement is served as a CSV attachment",
+      "passed": true,
+      "evidence": "status 200, type text/csv"
+    },
+    {
+      "check": "control: an ordinary description is written as plain text",
+      "passed": true,
+      "evidence": "seeded transaction FTX-DEMO-1001"
+    },
+    {
+      "check": "the formula is written to the file unchanged, so a spreadsheet evaluates it",
+      "passed": true,
+      "evidence": "4 formula cell(s) in the export"
+    }
+  ],
+  "exchanges": [
+    {
+      "step": "01-get-login-page-shazil",
+      "request": "GET /login/",
+      "status": 200,
+      "location": "",
+      "set_cookie": "csrftoken=SJyZvxP7dBH91r2PUwAZac1ZHALcrUdR; expires=Fri, 03 Dec 2027 18:20:57 GMT; Max-Age=31449600; Path=/; SameSite=Lax"
+    },
+    {
+      "step": "02-login-payer-shazil",
+      "request": "POST /login/",
+      "status": 302,
+      "location": "/dashboard/",
+      "set_cookie": "sessionid=nqp1p7ubkcxha4ucqsrczz2f8vf3rgbe; expires=Fri, 18 Dec 2026 18:20:58 GMT; HttpOnly; Max-Age=1209600; Path=/; SameSite=Lax"
+    },
+    {
+      "step": "03-payer-sends-formula-description",
+      "request": "POST /api/transfers",
+      "status": 201,
+      "location": "",
+      "set_cookie": ""
+    },
+    {
+      "step": "04-payer-downloads-statement-csv",
+      "request": "GET /statements/export.csv",
+      "status": 200,
+      "location": "",
+      "set_cookie": ""
+    }
+  ],
+  "generated_at": "2026-12-04T18:20:59+00:00"
+}

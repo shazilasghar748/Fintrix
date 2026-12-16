@@ -1,0 +1,80 @@
+{
+  "id": "V1",
+  "title": "Session fixation and improper session invalidation",
+  "reproduced": true,
+  "summary": "Login keeps the identifier planted before sign-in (fixation). Logout deletes only the browser cookie, so the server-side session stays valid (improper invalidation).",
+  "checks": [
+    {
+      "check": "victim login is accepted (302 redirect)",
+      "passed": true,
+      "evidence": "status 302"
+    },
+    {
+      "check": "session identifier is NOT rotated at login",
+      "passed": true,
+      "evidence": "planted 4k7s1n64... after login 4k7s1n64..."
+    },
+    {
+      "check": "the planted identifier is authenticated as the victim",
+      "passed": true,
+      "evidence": "status 200, user shazil"
+    },
+    {
+      "check": "copied session cookie still authenticates after logout",
+      "passed": true,
+      "evidence": "status 200"
+    }
+  ],
+  "exchanges": [
+    {
+      "step": "01-get-login-page-shazil",
+      "request": "GET /login/",
+      "status": 200,
+      "location": "",
+      "set_cookie": "csrftoken=9Xod2pIOkQrPEdgv4GDGFeQSFnn424Y6; expires=Fri, 03 Dec 2027 18:20:22 GMT; Max-Age=31449600; Path=/; SameSite=Lax"
+    },
+    {
+      "step": "02-victim-login-with-planted-session",
+      "request": "POST /login/",
+      "status": 302,
+      "location": "/dashboard/",
+      "set_cookie": "sessionid=4k7s1n643vmdola2oyf08riqubz9wwdr; expires=Fri, 18 Dec 2026 18:20:23 GMT; HttpOnly; Max-Age=1209600; Path=/; SameSite=Lax"
+    },
+    {
+      "step": "03-attacker-replays-planted-identifier",
+      "request": "GET /api/auth/me",
+      "status": 200,
+      "location": "",
+      "set_cookie": ""
+    },
+    {
+      "step": "04-get-login-page-umamah",
+      "request": "GET /login/",
+      "status": 200,
+      "location": "",
+      "set_cookie": "csrftoken=aZaR5RKduRA8lzsUmjlkcoJeqV9qAIOy; expires=Fri, 03 Dec 2027 18:20:23 GMT; Max-Age=31449600; Path=/; SameSite=Lax"
+    },
+    {
+      "step": "05-login-umamah",
+      "request": "POST /login/",
+      "status": 302,
+      "location": "/dashboard/",
+      "set_cookie": "sessionid=48gjdagu63n1rlec14vmvhtm2j6yw12p; expires=Fri, 18 Dec 2026 18:20:24 GMT; HttpOnly; Max-Age=1209600; Path=/; SameSite=Lax"
+    },
+    {
+      "step": "06-umamah-logs-out",
+      "request": "POST /api/auth/logout",
+      "status": 200,
+      "location": "",
+      "set_cookie": "sessionid=\"\"; expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; Path=/"
+    },
+    {
+      "step": "07-replay-copied-cookie-after-logout",
+      "request": "GET /api/auth/me",
+      "status": 200,
+      "location": "",
+      "set_cookie": ""
+    }
+  ],
+  "generated_at": "2026-12-04T18:20:24+00:00"
+}

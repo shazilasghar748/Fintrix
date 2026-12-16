@@ -1,0 +1,96 @@
+{
+  "id": "V4",
+  "title": "Dispute workflow bypass: approval without recommendation and self-approval",
+  "reproduced": true,
+  "summary": "The approve endpoint does not require a RECOMMENDED dispute and does not stop the requester from approving their own dispute.",
+  "checks": [
+    {
+      "check": "dispute starts OPEN with no recommendation",
+      "passed": true,
+      "evidence": "status OPEN"
+    },
+    {
+      "check": "approval succeeds without a recommendation (step skipped)",
+      "passed": true,
+      "evidence": "status 200, status now APPROVED"
+    },
+    {
+      "check": "requester approves their own dispute (no separation of duties)",
+      "passed": true,
+      "evidence": "status 200"
+    }
+  ],
+  "exchanges": [
+    {
+      "step": "01-get-login-page-shazil",
+      "request": "GET /login/",
+      "status": 200,
+      "location": "",
+      "set_cookie": "csrftoken=uZznGNdoEQQ6FXQwofVQdkwjPAoUOOJK; expires=Fri, 03 Dec 2027 18:20:31 GMT; Max-Age=31449600; Path=/; SameSite=Lax"
+    },
+    {
+      "step": "02-login-sender-shazil",
+      "request": "POST /login/",
+      "status": 302,
+      "location": "/dashboard/",
+      "set_cookie": "sessionid=k0e5irfc0pxemn4u4s0jm9ansssk5le3; expires=Fri, 18 Dec 2026 18:20:32 GMT; HttpOnly; Max-Age=1209600; Path=/; SameSite=Lax"
+    },
+    {
+      "step": "03-get-login-page-hamza",
+      "request": "GET /login/",
+      "status": 200,
+      "location": "",
+      "set_cookie": "csrftoken=pV2k1Gca8JHS5fHrKukMDrRO3jK1ciim; expires=Fri, 03 Dec 2027 18:20:32 GMT; Max-Age=31449600; Path=/; SameSite=Lax"
+    },
+    {
+      "step": "04-login-admin-hamza",
+      "request": "POST /login/",
+      "status": 302,
+      "location": "/dashboard/",
+      "set_cookie": "sessionid=ewp3o97a1ro6steoa4scis0e80w8ifj3; expires=Fri, 18 Dec 2026 18:20:33 GMT; HttpOnly; Max-Age=1209600; Path=/; SameSite=Lax"
+    },
+    {
+      "step": "05-sender-transfer-A",
+      "request": "POST /api/transfers",
+      "status": 201,
+      "location": "",
+      "set_cookie": ""
+    },
+    {
+      "step": "06-sender-opens-dispute-A",
+      "request": "POST /api/disputes",
+      "status": 201,
+      "location": "",
+      "set_cookie": ""
+    },
+    {
+      "step": "07-admin-approves-without-recommendation",
+      "request": "POST /api/disputes/17/approve",
+      "status": 200,
+      "location": "",
+      "set_cookie": ""
+    },
+    {
+      "step": "08-sender-transfer-B",
+      "request": "POST /api/transfers",
+      "status": 201,
+      "location": "",
+      "set_cookie": ""
+    },
+    {
+      "step": "09-sender-opens-dispute-B",
+      "request": "POST /api/disputes",
+      "status": 201,
+      "location": "",
+      "set_cookie": ""
+    },
+    {
+      "step": "10-requester-approves-own-dispute",
+      "request": "POST /api/disputes/18/approve",
+      "status": 200,
+      "location": "",
+      "set_cookie": ""
+    }
+  ],
+  "generated_at": "2026-12-04T18:20:35+00:00"
+}

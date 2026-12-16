@@ -1,0 +1,92 @@
+{
+  "id": "V10",
+  "title": "Insecure file upload and unauthenticated media serving",
+  "reproduced": true,
+  "summary": "Uploads are not checked for type or size and keep the original name. Files are served from /media/ without authentication, and document metadata has no ownership check.",
+  "checks": [
+    {
+      "check": "an HTML file is accepted as a bank statement",
+      "passed": true,
+      "evidence": "status 201"
+    },
+    {
+      "check": "stored file name keeps the attacker's extension",
+      "passed": true,
+      "evidence": "/media/documents/doc-5-statement.html"
+    },
+    {
+      "check": "uploaded file is served to an anonymous client",
+      "passed": true,
+      "evidence": "status 200 at http://127.0.0.1:8000/media/documents/doc-5-statement.html"
+    },
+    {
+      "check": "another customer reads the document metadata and file link",
+      "passed": true,
+      "evidence": "status 200"
+    },
+    {
+      "check": "control: anonymous document read is refused",
+      "passed": true,
+      "evidence": "status 403"
+    }
+  ],
+  "exchanges": [
+    {
+      "step": "01-get-login-page-shazil",
+      "request": "GET /login/",
+      "status": 200,
+      "location": "",
+      "set_cookie": "csrftoken=boYHtwLVMLW0QQmqU27IP16jRDqVRrWm; expires=Fri, 03 Dec 2027 18:20:45 GMT; Max-Age=31449600; Path=/; SameSite=Lax"
+    },
+    {
+      "step": "02-owner-login",
+      "request": "POST /login/",
+      "status": 302,
+      "location": "/dashboard/",
+      "set_cookie": "sessionid=1237s6c7tm95z92qv4qg2xphl8wcver1; expires=Fri, 18 Dec 2026 18:20:46 GMT; HttpOnly; Max-Age=1209600; Path=/; SameSite=Lax"
+    },
+    {
+      "step": "03-owner-uploads-html-as-bank-statement",
+      "request": "POST /api/documents",
+      "status": 201,
+      "location": "",
+      "set_cookie": ""
+    },
+    {
+      "step": "04-anonymous-fetches-uploaded-file",
+      "request": "GET /media/documents/doc-5-statement.html",
+      "status": 200,
+      "location": "",
+      "set_cookie": ""
+    },
+    {
+      "step": "05-get-login-page-umamah",
+      "request": "GET /login/",
+      "status": 200,
+      "location": "",
+      "set_cookie": "csrftoken=W0A2l9RMFUWbU6OiR2pFqxqulvY80tme; expires=Fri, 03 Dec 2027 18:20:46 GMT; Max-Age=31449600; Path=/; SameSite=Lax"
+    },
+    {
+      "step": "06-other-customer-login",
+      "request": "POST /login/",
+      "status": 302,
+      "location": "/dashboard/",
+      "set_cookie": "sessionid=5k3jq1kpnrrx9jfrxh8vavmdhrr7pk4d; expires=Fri, 18 Dec 2026 18:20:47 GMT; HttpOnly; Max-Age=1209600; Path=/; SameSite=Lax"
+    },
+    {
+      "step": "07-other-customer-reads-document-metadata",
+      "request": "GET /api/documents/5",
+      "status": 200,
+      "location": "",
+      "set_cookie": ""
+    },
+    {
+      "step": "08-control-anonymous-document-read",
+      "request": "GET /api/documents/5",
+      "status": 403,
+      "location": "",
+      "set_cookie": ""
+    }
+  ],
+  "generated_at": "2026-12-04T18:20:47+00:00"
+}

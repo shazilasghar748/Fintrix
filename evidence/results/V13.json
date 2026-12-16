@@ -1,0 +1,82 @@
+{
+  "id": "V13",
+  "title": "Clickjacking: approval page can be framed",
+  "reproduced": true,
+  "summary": "The refund approval page is marked xframe_options_exempt, so no X-Frame-Options header is sent and a hostile page can overlay it in an iframe to trick an administrator's click.",
+  "checks": [
+    {
+      "check": "approval page loads for the administrator",
+      "passed": true,
+      "evidence": "status 200"
+    },
+    {
+      "check": "approval page sends no X-Frame-Options header (may be framed by any site)",
+      "passed": true,
+      "evidence": "X-Frame-Options=None"
+    },
+    {
+      "check": "control: other pages send X-Frame-Options: DENY",
+      "passed": true,
+      "evidence": "X-Frame-Options=DENY"
+    }
+  ],
+  "exchanges": [
+    {
+      "step": "01-get-login-page-shazil",
+      "request": "GET /login/",
+      "status": 200,
+      "location": "",
+      "set_cookie": "csrftoken=X4NdPiXmkk0ps3zDiu3SjeAWdcs7i3GE; expires=Fri, 03 Dec 2027 18:20:54 GMT; Max-Age=31449600; Path=/; SameSite=Lax"
+    },
+    {
+      "step": "02-login-sender-shazil",
+      "request": "POST /login/",
+      "status": 302,
+      "location": "/dashboard/",
+      "set_cookie": "sessionid=6gz3hmoixgtqnb18qzro5l05citcpaz1; expires=Fri, 18 Dec 2026 18:20:55 GMT; HttpOnly; Max-Age=1209600; Path=/; SameSite=Lax"
+    },
+    {
+      "step": "03-get-login-page-hamza",
+      "request": "GET /login/",
+      "status": 200,
+      "location": "",
+      "set_cookie": "csrftoken=uXg47XY6GyIuzusH0RgVhqlIaMVLLVUg; expires=Fri, 03 Dec 2027 18:20:55 GMT; Max-Age=31449600; Path=/; SameSite=Lax"
+    },
+    {
+      "step": "04-login-admin-hamza",
+      "request": "POST /login/",
+      "status": 302,
+      "location": "/dashboard/",
+      "set_cookie": "sessionid=i9z5dhcw82vds4xb35n0oi7423pggpjb; expires=Fri, 18 Dec 2026 18:20:56 GMT; HttpOnly; Max-Age=1209600; Path=/; SameSite=Lax"
+    },
+    {
+      "step": "05-sender-transfer",
+      "request": "POST /api/transfers",
+      "status": 201,
+      "location": "",
+      "set_cookie": ""
+    },
+    {
+      "step": "06-sender-opens-dispute",
+      "request": "POST /api/disputes",
+      "status": 201,
+      "location": "",
+      "set_cookie": ""
+    },
+    {
+      "step": "07-admin-opens-approve-page",
+      "request": "GET /admin/disputes/20/approve-page/",
+      "status": 200,
+      "location": "",
+      "set_cookie": "csrftoken=uXg47XY6GyIuzusH0RgVhqlIaMVLLVUg; expires=Fri, 03 Dec 2027 18:20:57 GMT; Max-Age=31449600; Path=/; SameSite=Lax"
+    },
+    {
+      "step": "08-control-dashboard-frame-policy",
+      "request": "GET /dashboard/",
+      "status": 302,
+      "location": "/admin-dashboard/",
+      "set_cookie": ""
+    }
+  ],
+  "generated_at": "2026-12-04T18:20:57+00:00"
+}

@@ -1,0 +1,99 @@
+{
+  "id": "V15",
+  "title": "Broken object-level authorization on beneficiary deletion",
+  "reproduced": true,
+  "summary": "The beneficiary delete endpoint looks the payee up by id only. Any signed-in customer can remove another customer's saved payee.",
+  "checks": [
+    {
+      "check": "the owner saves a beneficiary",
+      "passed": true,
+      "evidence": "status 201, id 4"
+    },
+    {
+      "check": "control: the other customer cannot see the owner's payee in their list",
+      "passed": true,
+      "evidence": "0 payee(s) on their list"
+    },
+    {
+      "check": "another customer deletes the owner's beneficiary",
+      "passed": true,
+      "evidence": "status 204"
+    },
+    {
+      "check": "the owner's saved payee is gone",
+      "passed": true,
+      "evidence": "0 payee(s) left"
+    },
+    {
+      "check": "control: an anonymous delete is refused",
+      "passed": true,
+      "evidence": "status 403"
+    }
+  ],
+  "exchanges": [
+    {
+      "step": "01-get-login-page-shazil",
+      "request": "GET /login/",
+      "status": 200,
+      "location": "",
+      "set_cookie": "csrftoken=FhT553M9CCIAEVJFkqgp3lOWWqNheHhj; expires=Fri, 03 Dec 2027 18:20:59 GMT; Max-Age=31449600; Path=/; SameSite=Lax"
+    },
+    {
+      "step": "02-login-owner-shazil",
+      "request": "POST /login/",
+      "status": 302,
+      "location": "/dashboard/",
+      "set_cookie": "sessionid=xk7dob7xoif3sk1d1j9x4yohzvtxv71q; expires=Fri, 18 Dec 2026 18:21:00 GMT; HttpOnly; Max-Age=1209600; Path=/; SameSite=Lax"
+    },
+    {
+      "step": "03-get-login-page-rayyan",
+      "request": "GET /login/",
+      "status": 200,
+      "location": "",
+      "set_cookie": "csrftoken=Ch6Y8EtvVwWJdvs90tgwsjF63IlqRTyF; expires=Fri, 03 Dec 2027 18:21:00 GMT; Max-Age=31449600; Path=/; SameSite=Lax"
+    },
+    {
+      "step": "04-login-other-rayyan",
+      "request": "POST /login/",
+      "status": 302,
+      "location": "/dashboard/",
+      "set_cookie": "sessionid=gplb2hyo7uczbg838wp4l327a54t2uvb; expires=Fri, 18 Dec 2026 18:21:00 GMT; HttpOnly; Max-Age=1209600; Path=/; SameSite=Lax"
+    },
+    {
+      "step": "05-owner-saves-payee",
+      "request": "POST /api/beneficiaries",
+      "status": 201,
+      "location": "",
+      "set_cookie": ""
+    },
+    {
+      "step": "06-other-lists-own-payees",
+      "request": "GET /api/beneficiaries",
+      "status": 200,
+      "location": "",
+      "set_cookie": ""
+    },
+    {
+      "step": "07-other-deletes-owner-payee",
+      "request": "DELETE /api/beneficiaries/4",
+      "status": 204,
+      "location": "",
+      "set_cookie": ""
+    },
+    {
+      "step": "08-owner-lists-after-delete",
+      "request": "GET /api/beneficiaries",
+      "status": 200,
+      "location": "",
+      "set_cookie": ""
+    },
+    {
+      "step": "09-anonymous-deletes-payee",
+      "request": "DELETE /api/beneficiaries/4",
+      "status": 403,
+      "location": "",
+      "set_cookie": ""
+    }
+  ],
+  "generated_at": "2026-12-04T18:21:01+00:00"
+}

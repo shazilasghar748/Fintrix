@@ -1,0 +1,75 @@
+{
+  "id": "V8",
+  "title": "CSRF on the profile update endpoint",
+  "reproduced": true,
+  "summary": "The profile endpoint uses a session authentication class that skips the CSRF check, so a request from a same-site page changes the customer's contact email without a token.",
+  "checks": [
+    {
+      "check": "forged profile update is accepted (200)",
+      "passed": true,
+      "evidence": "status 200"
+    },
+    {
+      "check": "victim's contact email is changed by the forged request",
+      "passed": true,
+      "evidence": "before 'shazil@fintrix.local', after 'recovery@attacker.example'"
+    },
+    {
+      "check": "control: the transfer endpoint refuses the forged request (403)",
+      "passed": true,
+      "evidence": "status 403"
+    }
+  ],
+  "exchanges": [
+    {
+      "step": "01-get-login-page-shazil",
+      "request": "GET /login/",
+      "status": 200,
+      "location": "",
+      "set_cookie": "csrftoken=9TCXl454vAaPq4JV43gUal7d9MaSJZvT; expires=Fri, 03 Dec 2027 18:20:43 GMT; Max-Age=31449600; Path=/; SameSite=Lax"
+    },
+    {
+      "step": "02-login-victim-shazil",
+      "request": "POST /login/",
+      "status": 302,
+      "location": "/dashboard/",
+      "set_cookie": "sessionid=4zmi971f5ahochq8et3wmqmfxuauy7ep; expires=Fri, 18 Dec 2026 18:20:44 GMT; HttpOnly; Max-Age=1209600; Path=/; SameSite=Lax"
+    },
+    {
+      "step": "03-victim-profile-before",
+      "request": "GET /api/auth/me",
+      "status": 200,
+      "location": "",
+      "set_cookie": ""
+    },
+    {
+      "step": "04-forged-profile-update-without-csrf-token",
+      "request": "PATCH /api/profile",
+      "status": 200,
+      "location": "",
+      "set_cookie": ""
+    },
+    {
+      "step": "05-victim-profile-after",
+      "request": "GET /api/auth/me",
+      "status": 200,
+      "location": "",
+      "set_cookie": ""
+    },
+    {
+      "step": "06-control-same-forged-request-on-transfer-endpoint",
+      "request": "POST /api/transfers",
+      "status": 403,
+      "location": "",
+      "set_cookie": ""
+    },
+    {
+      "step": "07-restore-victim-email",
+      "request": "PATCH /api/profile",
+      "status": 200,
+      "location": "",
+      "set_cookie": ""
+    }
+  ],
+  "generated_at": "2026-12-04T18:20:44+00:00"
+}

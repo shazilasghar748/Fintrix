@@ -1,0 +1,141 @@
+{
+  "id": "V3",
+  "title": "Broken function-level authorization on admin and investigator actions",
+  "reproduced": true,
+  "summary": "A customer freezes another customer's wallet and closes an investigator alert, because the write endpoints check only that the user is signed in.",
+  "checks": [
+    {
+      "check": "high-value transfer is flagged",
+      "passed": true,
+      "evidence": "status 201"
+    },
+    {
+      "check": "customer freezes a wallet through an admin-only endpoint",
+      "passed": true,
+      "evidence": "status 200"
+    },
+    {
+      "check": "administrator restores the wallet to ACTIVE (cleanup)",
+      "passed": true,
+      "evidence": "status 200"
+    },
+    {
+      "check": "customer resolves an investigation alert",
+      "passed": true,
+      "evidence": "status 200, is_resolved True"
+    },
+    {
+      "check": "control: the alert list is investigator-only (customer refused)",
+      "passed": true,
+      "evidence": "status 403"
+    }
+  ],
+  "exchanges": [
+    {
+      "step": "01-get-login-page-shazil",
+      "request": "GET /login/",
+      "status": 200,
+      "location": "",
+      "set_cookie": "csrftoken=xEoR2q94PDkuOMEnMm3nETZwcImYWgJ1; expires=Fri, 03 Dec 2027 18:20:27 GMT; Max-Age=31449600; Path=/; SameSite=Lax"
+    },
+    {
+      "step": "02-login-shazil",
+      "request": "POST /login/",
+      "status": 302,
+      "location": "/dashboard/",
+      "set_cookie": "sessionid=o45r5zqx4u0rj9buyvtridnt7whltgqu; expires=Fri, 18 Dec 2026 18:20:28 GMT; HttpOnly; Max-Age=1209600; Path=/; SameSite=Lax"
+    },
+    {
+      "step": "03-get-login-page-umamah",
+      "request": "GET /login/",
+      "status": 200,
+      "location": "",
+      "set_cookie": "csrftoken=aVQtKuQZVYkb2LzDJDC2rDMhNuWRFiLQ; expires=Fri, 03 Dec 2027 18:20:28 GMT; Max-Age=31449600; Path=/; SameSite=Lax"
+    },
+    {
+      "step": "04-login-umamah",
+      "request": "POST /login/",
+      "status": 302,
+      "location": "/dashboard/",
+      "set_cookie": "sessionid=trsjrtcam8hqvr9c0azol5fd4yow3he5; expires=Fri, 18 Dec 2026 18:20:28 GMT; HttpOnly; Max-Age=1209600; Path=/; SameSite=Lax"
+    },
+    {
+      "step": "05-get-login-page-hamza",
+      "request": "GET /login/",
+      "status": 200,
+      "location": "",
+      "set_cookie": "csrftoken=fx2JoYB2mdAIGdSmDbmJkxkjY8VEPREo; expires=Fri, 03 Dec 2027 18:20:28 GMT; Max-Age=31449600; Path=/; SameSite=Lax"
+    },
+    {
+      "step": "06-login-hamza-admin",
+      "request": "POST /login/",
+      "status": 302,
+      "location": "/dashboard/",
+      "set_cookie": "sessionid=lwh8r3oi5a7kpr78hdkqp6z4gh9f0yza; expires=Fri, 18 Dec 2026 18:20:29 GMT; HttpOnly; Max-Age=1209600; Path=/; SameSite=Lax"
+    },
+    {
+      "step": "07-get-login-page-areeba",
+      "request": "GET /login/",
+      "status": 200,
+      "location": "",
+      "set_cookie": "csrftoken=T3pgCQFz779JgW6GzvxsTu0cZfnn8ab5; expires=Fri, 03 Dec 2027 18:20:29 GMT; Max-Age=31449600; Path=/; SameSite=Lax"
+    },
+    {
+      "step": "08-login-areeba-investigator",
+      "request": "POST /login/",
+      "status": 302,
+      "location": "/dashboard/",
+      "set_cookie": "sessionid=p5th1j42lhm7rbj53e9q6vxsa0tehjwz; expires=Fri, 18 Dec 2026 18:20:30 GMT; HttpOnly; Max-Age=1209600; Path=/; SameSite=Lax"
+    },
+    {
+      "step": "09-owner-high-value-transfer",
+      "request": "POST /api/transfers",
+      "status": 201,
+      "location": "",
+      "set_cookie": ""
+    },
+    {
+      "step": "10-owner-reads-own-wallet",
+      "request": "GET /api/wallets/me",
+      "status": 200,
+      "location": "",
+      "set_cookie": ""
+    },
+    {
+      "step": "11-customer-freezes-another-wallet",
+      "request": "POST /api/admin/wallets/4f827e3f-8412-4a05-8507-c2da74ddbfa9/freeze",
+      "status": 200,
+      "location": "",
+      "set_cookie": ""
+    },
+    {
+      "step": "12-admin-restores-wallet",
+      "request": "POST /api/admin/wallets/4f827e3f-8412-4a05-8507-c2da74ddbfa9/freeze",
+      "status": 200,
+      "location": "",
+      "set_cookie": ""
+    },
+    {
+      "step": "13-investigator-lists-alerts",
+      "request": "GET /api/alerts",
+      "status": 200,
+      "location": "",
+      "set_cookie": ""
+    },
+    {
+      "step": "14-customer-resolves-investigation-alert",
+      "request": "POST /api/alerts/30/resolve",
+      "status": 200,
+      "location": "",
+      "set_cookie": ""
+    },
+    {
+      "step": "15-control-customer-lists-alerts",
+      "request": "GET /api/alerts",
+      "status": 403,
+      "location": "",
+      "set_cookie": ""
+    }
+  ],
+  "generated_at": "2026-12-04T18:20:31+00:00"
+}

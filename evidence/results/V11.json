@@ -1,0 +1,54 @@
+{
+  "id": "V11",
+  "title": "Race condition in the transfer engine (lost update)",
+  "reproduced": true,
+  "summary": "Each transfer reads the sender balance, waits for the fraud check, then writes an absolute value. Concurrent transfers overwrite one another and the ledger no longer matches the balance.",
+  "checks": [
+    {
+      "check": "all 5 concurrent transfers are reported successful",
+      "passed": true,
+      "evidence": "statuses [201, 201, 201, 201, 201]"
+    },
+    {
+      "check": "concurrent debits are lost (wallet is debited less than the total sent)",
+      "passed": true,
+      "evidence": "debited 10000 of 50000 sent"
+    },
+    {
+      "check": "ledger no longer agrees with the wallet balance",
+      "passed": true,
+      "evidence": "CommandError: 8 ledger issue(s) found."
+    }
+  ],
+  "exchanges": [
+    {
+      "step": "01-get-login-page-rayyan",
+      "request": "GET /login/",
+      "status": 200,
+      "location": "",
+      "set_cookie": "csrftoken=2YbmxKg28i46hrZG8RwmxQL0pfAG4RQU; expires=Fri, 03 Dec 2027 18:20:47 GMT; Max-Age=31449600; Path=/; SameSite=Lax"
+    },
+    {
+      "step": "02-login-sender-rayyan",
+      "request": "POST /login/",
+      "status": 302,
+      "location": "/dashboard/",
+      "set_cookie": "sessionid=e6v3j1qvgmanth0brgti8cvvq0xuyfbb; expires=Fri, 18 Dec 2026 18:20:48 GMT; HttpOnly; Max-Age=1209600; Path=/; SameSite=Lax"
+    },
+    {
+      "step": "03-round1-balance-before",
+      "request": "GET /api/wallets/me",
+      "status": 200,
+      "location": "",
+      "set_cookie": ""
+    },
+    {
+      "step": "04-round1-balance-after",
+      "request": "GET /api/wallets/me",
+      "status": 200,
+      "location": "",
+      "set_cookie": ""
+    }
+  ],
+  "generated_at": "2026-12-04T18:20:51+00:00"
+}
