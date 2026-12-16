@@ -1,0 +1,3 @@
+GET /api/transactions/search?q=%27+OR+1%3D1+-- HTTP/1.1
+Host: 127.0.0.1:8000
+Cookie: csrftoken=ovTYP76IUZrFpldeGxzVWol8z6ISvY9I; sessionid=cesfgjv74qkn6rgd4i7yharhxp3dmtxk

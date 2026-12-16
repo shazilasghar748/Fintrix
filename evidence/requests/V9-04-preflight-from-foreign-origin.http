@@ -1,0 +1,5 @@
+OPTIONS /api/transfers HTTP/1.1
+Host: 127.0.0.1:8000
+Origin: https://attacker.example
+Access-Control-Request-Method: POST
+Access-Control-Request-Headers: content-type,x-csrftoken

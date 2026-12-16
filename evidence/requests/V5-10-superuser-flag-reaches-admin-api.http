@@ -1,0 +1,3 @@
+GET /api/admin/users HTTP/1.1
+Host: 127.0.0.1:8000
+Cookie: csrftoken=zyETQXR63WnxIdlsI9n5ReRT0YxBApZR; sessionid=3w4t41vg28w0sixgkk9plg4lu3zxj2zk
